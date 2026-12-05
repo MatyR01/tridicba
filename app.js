@@ -15,7 +15,7 @@ const selectHtml = (p) => !p.opciones ? '' : `<label class="no-print block text-
   ${p.opciones.map((o, i) => `<option value="${i}" ${i === (sel[p.id] || 0) ? 'selected' : ''}>${esc(o.etiqueta)} — ${precioFmt(o.precio)}</option>`).join('')}</select></label>`;
 const waLink = (p) =>
   `https://wa.me/${WHATSAPP}?text=` +
-  encodeURIComponent(`Hola Tridi! Quisiera consultar por "${p.nombre}" (medidas: ${medidaDe(p)}) - ${precioFmt(precioDe(p))}. ¿Está disponible?`);
+  encodeURIComponent(`Hola! Quisiera consultar por "${p.nombre}" (medidas: ${medidaDe(p)}) - ${precioFmt(precioDe(p))}. ¿Está disponible?`);
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const icons = () => window.lucide && lucide.createIcons();
