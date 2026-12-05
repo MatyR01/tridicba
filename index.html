@@ -1,0 +1,107 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tridi · Impresión 3D y Diseño a medida</title>
+  <meta name="description" content="Catálogo de productos de Tridi: impresión 3D y diseño a medida.">
+  <script>
+    // Aplicar tema antes de renderizar (evita parpadeo)
+    (function () {
+      var t = localStorage.getItem('tridi-tema');
+      if (t === 'dark' || (!t && window.matchMedia('(prefers-color-scheme: dark)').matches)) document.documentElement.classList.add('dark');
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } };
+  </script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="styles.css?v=3">
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen">
+
+  <header class="hero relative overflow-hidden text-white">
+    <div class="hero-blob hero-blob-a"></div>
+    <div class="hero-blob hero-blob-b"></div>
+    <div class="hero-grid"></div>
+    <button id="tema" type="button" aria-label="Cambiar modo claro/oscuro"
+      class="no-print absolute top-4 right-4 z-10 p-3 rounded-full bg-white/10 hover:bg-white/20 backdrop-blur border border-white/20 transition">
+      <i data-lucide="moon" class="w-5 h-5 dark:hidden"></i>
+      <i data-lucide="sun" class="w-5 h-5 hidden dark:block"></i>
+    </button>
+    <div class="relative max-w-6xl mx-auto px-4 pt-10 pb-12 sm:py-16 flex flex-col sm:flex-row items-center gap-6 sm:gap-12 text-center sm:text-left">
+      <div class="hero-logo-wrap shrink-0">
+        <img src="Fotos/437315767_987136896484699_7625199062414079034_n.jpeg" alt="Logo Tridi" class="logo-tridi w-40 h-40 sm:w-56 sm:h-56">
+      </div>
+      <div>
+        <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/20 text-xs sm:text-sm backdrop-blur">
+          <i data-lucide="sparkles" class="w-4 h-4 text-amber-300"></i> Hecho en Córdoba · Impresión 3D
+        </span>
+        <h1 class="hero-title mt-3 text-6xl sm:text-8xl font-black tracking-tight">Tridi</h1>
+        <p class="mt-2 text-base sm:text-2xl text-indigo-100">Impresión 3D y Diseño a medida</p>
+        <div class="no-print mt-6 flex flex-wrap justify-center sm:justify-start gap-3">
+          <a href="#catalogo" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white text-indigo-700 font-semibold shadow-lg hover:scale-105 transition">
+            <i data-lucide="layout-grid" class="w-5 h-5"></i> Ver catálogo
+          </a>
+          <a href="https://wa.me/5493516792298?text=Hola%20Tridi!%20Quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold shadow-lg hover:scale-105 transition">
+            <i data-lucide="message-circle" class="w-5 h-5"></i> Pedí tu diseño
+          </a>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <div class="no-print sticky top-0 z-30 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-3 space-y-3">
+      <div class="relative">
+        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+        <input id="buscar" type="search" placeholder="Buscar producto por nombre…" autocomplete="off"
+          class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base">
+      </div>
+      <div id="filtros" class="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap"></div>
+    </div>
+  </div>
+
+  <main id="catalogo" class="max-w-6xl mx-auto px-4 py-6 scroll-mt-28">
+    <p id="contador" class="text-sm text-slate-500 dark:text-slate-400 mb-4"></p>
+    <div id="grilla" class="grid grid-cols-1 min-[480px]:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6"></div>
+    <p id="vacio" class="hidden text-center py-16 text-slate-500">No encontramos productos con esa búsqueda.</p>
+    <p id="error" class="hidden text-center py-16 text-red-600"></p>
+  </main>
+
+  <footer class="text-center text-sm text-slate-500 dark:text-slate-400 py-8">
+    © <span id="anio"></span> Tridi · Impresión 3D y Diseño a medida · Precios en pesos argentinos, sujetos a cambios.
+  </footer>
+
+  <!-- Modal -->
+  <div id="modal" class="no-print hidden fixed inset-0 z-50 bg-black/70 p-0 sm:p-6 overflow-y-auto" role="dialog" aria-modal="true">
+    <div class="min-h-full flex items-end sm:items-center justify-center">
+      <div class="relative bg-white dark:bg-slate-900 w-full sm:max-w-3xl rounded-t-3xl sm:rounded-3xl overflow-hidden shadow-2xl">
+        <button id="cerrar" type="button" aria-label="Cerrar" class="absolute top-3 right-3 z-10 p-2 rounded-full bg-black/50 text-white hover:bg-black/70">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+        <div class="sm:grid sm:grid-cols-2">
+          <div class="bg-slate-100 dark:bg-slate-800"><img id="m-img" alt="" class="w-full h-72 sm:h-full object-cover"></div>
+          <div class="p-5 sm:p-8 space-y-3">
+            <span id="m-cat" class="text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400"></span>
+            <h2 id="m-nombre" class="text-2xl font-bold"></h2>
+            <p id="m-precio" class="text-3xl font-extrabold text-emerald-600 dark:text-emerald-400"></p>
+            <div class="flex flex-wrap gap-2 text-sm">
+              <span id="m-material" class="px-3 py-1 rounded-full bg-indigo-100 text-indigo-700 dark:bg-indigo-900/50 dark:text-indigo-200"></span>
+              <span id="m-medidas" class="px-3 py-1 rounded-full bg-slate-200 text-slate-700 dark:bg-slate-700 dark:text-slate-200"></span>
+            </div>
+            <div id="m-sel"></div>
+            <p id="m-desc" class="text-slate-600 dark:text-slate-300"></p>
+            <a id="m-wa" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold">
+              <i data-lucide="message-circle" class="w-5 h-5"></i> Consultar por WhatsApp
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=3"></script>
+</body>
+</html>
