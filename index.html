@@ -17,7 +17,7 @@
     tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="styles.css?v=4">
+  <link rel="stylesheet" href="styles.css?v=6">
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen">
 
@@ -82,7 +82,15 @@
           <i data-lucide="x" class="w-5 h-5"></i>
         </button>
         <div class="sm:grid sm:grid-cols-2">
-          <div class="bg-slate-100 dark:bg-slate-800"><img id="m-img" alt="" class="w-full h-72 sm:h-full object-cover"></div>
+          <div class="bg-slate-100 dark:bg-slate-800 sm:flex sm:flex-col">
+            <div id="g-wrap" class="relative h-72 sm:h-auto sm:flex-1 sm:min-h-[20rem] select-none">
+              <img id="m-img" alt="" class="absolute inset-0 w-full h-full object-cover">
+              <button id="g-prev" type="button" aria-label="Foto anterior" class="hidden absolute left-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white hover:bg-black/70"><i data-lucide="chevron-left" class="w-6 h-6"></i></button>
+              <button id="g-next" type="button" aria-label="Foto siguiente" class="hidden absolute right-2 top-1/2 -translate-y-1/2 p-2 rounded-full bg-black/50 text-white hover:bg-black/70"><i data-lucide="chevron-right" class="w-6 h-6"></i></button>
+              <span id="g-count" class="hidden absolute bottom-2 right-2 px-2.5 py-1 text-xs font-semibold rounded-full bg-black/60 text-white"></span>
+            </div>
+            <div id="g-thumbs" class="hidden flex gap-2 overflow-x-auto p-2"></div>
+          </div>
           <div class="p-5 sm:p-8 space-y-3">
             <span id="m-cat" class="text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400"></span>
             <h2 id="m-nombre" class="text-2xl font-bold"></h2>
@@ -102,6 +110,6 @@
     </div>
   </div>
 
-  <script src="app.js?v=4"></script>
+  <script src="app.js?v=6"></script>
 </body>
 </html>

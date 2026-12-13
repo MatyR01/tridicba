@@ -1,0 +1,361 @@
+{
+  "productos": [
+    {
+      "id": "educacion/fracciones",
+      "nombre": "Fracciones",
+      "categoria": "Educacion",
+      "fotos": [
+        "/fotos/educacion/fracciones/1.jpg"
+      ]
+    },
+    {
+      "id": "educacion/regla-ayuda-acentuacion",
+      "nombre": "Regla Ayuda Acentuación",
+      "categoria": "Educacion",
+      "fotos": [
+        "/fotos/educacion/regla-ayuda-acentuacion/1.jpg"
+      ]
+    },
+    {
+      "id": "educacion/tabla-pitagorica",
+      "nombre": "Tabla Pitagorica",
+      "categoria": "Educacion",
+      "fotos": [
+        "/fotos/educacion/tabla-pitagorica/1.jpg"
+      ]
+    },
+    {
+      "id": "educacion/angulos",
+      "nombre": "Ángulos",
+      "categoria": "Educacion",
+      "fotos": [
+        "/fotos/educacion/angulos/1.jpg"
+      ]
+    },
+    {
+      "id": "fechas-especiales/copa-del-mundo",
+      "nombre": "Copa del Mundo",
+      "categoria": "Fechas Especiales",
+      "grupo": "Mundial",
+      "fotos": [
+        "/fotos/fechas-especiales/copa-del-mundo/1.jpg"
+      ]
+    },
+    {
+      "id": "fechas-especiales/adorno-bolas-para-arbolito",
+      "nombre": "Adorno Bolas para Arbolito",
+      "categoria": "Fechas Especiales",
+      "grupo": "Navidad",
+      "fotos": [
+        "/fotos/fechas-especiales/adorno-bolas-para-arbolito/1.jpg"
+      ]
+    },
+    {
+      "id": "fechas-especiales/adorno-con-nombre",
+      "nombre": "Adorno con Nombre",
+      "categoria": "Fechas Especiales",
+      "grupo": "Navidad",
+      "fotos": [
+        "/fotos/fechas-especiales/adorno-con-nombre/1.jpg"
+      ]
+    },
+    {
+      "id": "fechas-especiales/adorno-galleta-de-jengibre",
+      "nombre": "Adorno Galleta de Jengibre",
+      "categoria": "Fechas Especiales",
+      "grupo": "Navidad",
+      "fotos": [
+        "/fotos/fechas-especiales/adorno-galleta-de-jengibre/1.jpg"
+      ]
+    },
+    {
+      "id": "fechas-especiales/adorno-giratorio-con-nombre",
+      "nombre": "Adorno Giratorio con Nombre",
+      "categoria": "Fechas Especiales",
+      "grupo": "Navidad",
+      "fotos": [
+        "/fotos/fechas-especiales/adorno-giratorio-con-nombre/1.jpg"
+      ]
+    },
+    {
+      "id": "fechas-especiales/adorno-muneco-de-nieve",
+      "nombre": "Adorno Muñeco de Nieve",
+      "categoria": "Fechas Especiales",
+      "grupo": "Navidad",
+      "fotos": [
+        "/fotos/fechas-especiales/adorno-muneco-de-nieve/1.jpg"
+      ]
+    },
+    {
+      "id": "fechas-especiales/adorno-papa-noel",
+      "nombre": "Adorno Papa Noel",
+      "categoria": "Fechas Especiales",
+      "grupo": "Navidad",
+      "fotos": [
+        "/fotos/fechas-especiales/adorno-papa-noel/1.jpg"
+      ]
+    },
+    {
+      "id": "fechas-especiales/adorno-para-gato",
+      "nombre": "Adorno para Gato",
+      "categoria": "Fechas Especiales",
+      "grupo": "Navidad",
+      "fotos": [
+        "/fotos/fechas-especiales/adorno-para-gato/1.jpg"
+      ]
+    },
+    {
+      "id": "fechas-especiales/adorno-para-perro",
+      "nombre": "Adorno para Perro",
+      "categoria": "Fechas Especiales",
+      "grupo": "Navidad",
+      "fotos": [
+        "/fotos/fechas-especiales/adorno-para-perro/1.jpg"
+      ]
+    },
+    {
+      "id": "fechas-especiales/arbol-pino-de-navidad",
+      "nombre": "Arbol Pino de Navidad",
+      "categoria": "Fechas Especiales",
+      "grupo": "Navidad",
+      "fotos": [
+        "/fotos/fechas-especiales/arbol-pino-de-navidad/1.jpg"
+      ]
+    },
+    {
+      "id": "fechas-especiales/arbolito-minimalista",
+      "nombre": "Arbolito Minimalista",
+      "categoria": "Fechas Especiales",
+      "grupo": "Navidad",
+      "fotos": [
+        "/fotos/fechas-especiales/arbolito-minimalista/1.jpg"
+      ]
+    },
+    {
+      "id": "fechas-especiales/centro-de-mesa",
+      "nombre": "Centro de Mesa",
+      "categoria": "Fechas Especiales",
+      "grupo": "Navidad",
+      "fotos": [
+        "/fotos/fechas-especiales/centro-de-mesa/1.jpg",
+        "/fotos/fechas-especiales/centro-de-mesa/2.jpg",
+        "/fotos/fechas-especiales/centro-de-mesa/3.jpg",
+        "/fotos/fechas-especiales/centro-de-mesa/4.jpg",
+        "/fotos/fechas-especiales/centro-de-mesa/5.jpg"
+      ]
+    },
+    {
+      "id": "figuras-y-coleccionables/dinosaurios",
+      "nombre": "Dinosaurios",
+      "categoria": "Figuras y Coleccionables",
+      "fotos": [
+        "/fotos/figuras-y-coleccionables/dinosaurios/1.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/2.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/3.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/4.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/5.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/6.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/7.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/8.jpg"
+      ]
+    },
+    {
+      "id": "figuras-y-coleccionables/dummy-clasico",
+      "nombre": "Dummy Clasico",
+      "categoria": "Figuras y Coleccionables",
+      "grupo": "Dummy",
+      "fotos": [
+        "/fotos/figuras-y-coleccionables/dummy-clasico/1.jpg"
+      ]
+    },
+    {
+      "id": "figuras-y-coleccionables/dummy-stormtrooper",
+      "nombre": "Dummy Stormtrooper",
+      "categoria": "Figuras y Coleccionables",
+      "grupo": "Dummy",
+      "fotos": [
+        "/fotos/figuras-y-coleccionables/dummy-stormtrooper/1.jpg",
+        "/fotos/figuras-y-coleccionables/dummy-stormtrooper/2.jpg",
+        "/fotos/figuras-y-coleccionables/dummy-stormtrooper/3.jpg",
+        "/fotos/figuras-y-coleccionables/dummy-stormtrooper/4.jpg"
+      ]
+    },
+    {
+      "id": "figuras-y-coleccionables/figuras-star-wars",
+      "nombre": "Figuras Star Wars",
+      "categoria": "Figuras y Coleccionables",
+      "fotos": [
+        "/fotos/figuras-y-coleccionables/figuras-star-wars/1.jpg",
+        "/fotos/figuras-y-coleccionables/figuras-star-wars/2.jpg",
+        "/fotos/figuras-y-coleccionables/figuras-star-wars/3.jpg"
+      ]
+    },
+    {
+      "id": "hogar-jarras-y-vasos/jarra-estilo-camiseta",
+      "nombre": "Jarra Estilo Camiseta",
+      "categoria": "Hogar, Jarras y Vasos",
+      "fotos": [
+        "/fotos/hogar-jarras-y-vasos/jarra-estilo-camiseta/1.jpg"
+      ]
+    },
+    {
+      "id": "hogar-jarras-y-vasos/jarra-tumbita",
+      "nombre": "Jarra Tumbita",
+      "categoria": "Hogar, Jarras y Vasos",
+      "fotos": [
+        "/fotos/hogar-jarras-y-vasos/jarra-tumbita/1.jpg",
+        "/fotos/hogar-jarras-y-vasos/jarra-tumbita/2.jpg",
+        "/fotos/hogar-jarras-y-vasos/jarra-tumbita/3.jpg"
+      ]
+    },
+    {
+      "id": "hogar-jarras-y-vasos/jarras-argentina",
+      "nombre": "Jarras Argentina",
+      "categoria": "Hogar, Jarras y Vasos",
+      "fotos": [
+        "/fotos/hogar-jarras-y-vasos/jarras-argentina/1.jpg",
+        "/fotos/hogar-jarras-y-vasos/jarras-argentina/2.jpg",
+        "/fotos/hogar-jarras-y-vasos/jarras-argentina/3.jpg"
+      ]
+    },
+    {
+      "id": "hogar-jarras-y-vasos/jarras-clubes-de-cba",
+      "nombre": "Jarras Clubes de Cba",
+      "categoria": "Hogar, Jarras y Vasos",
+      "fotos": [
+        "/fotos/hogar-jarras-y-vasos/jarras-clubes-de-cba/1.jpg",
+        "/fotos/hogar-jarras-y-vasos/jarras-clubes-de-cba/2.jpg",
+        "/fotos/hogar-jarras-y-vasos/jarras-clubes-de-cba/3.jpg",
+        "/fotos/hogar-jarras-y-vasos/jarras-clubes-de-cba/4.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/abalone",
+      "nombre": "Abalone",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/abalone/1.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/bola-twisty-fidget",
+      "nombre": "Bola Twisty Fidget",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/bola-twisty-fidget/1.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/bolas-giratorias",
+      "nombre": "Bolas Giratorias",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/bolas-giratorias/1.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/cuatro-en-linea",
+      "nombre": "Cuatro en linea",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/cuatro-en-linea/1.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/domino",
+      "nombre": "Domino",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/domino/1.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/espiral-sensorial",
+      "nombre": "Espiral Sensorial",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/espiral-sensorial/1.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/estrella-sensorial",
+      "nombre": "Estrella Sensorial",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/estrella-sensorial/1.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/fidget-tactil-giratorio",
+      "nombre": "Fidget Tactil Giratorio",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/fidget-tactil-giratorio/1.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/juego-de-la-memoria",
+      "nombre": "Juego de la Memoria",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/juego-de-la-memoria/1.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/juego-del-balance",
+      "nombre": "Juego del Balance",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/juego-del-balance/1.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/piedras-tactiles",
+      "nombre": "Piedras Tactiles",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/piedras-tactiles/1.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/ajedrez",
+      "nombre": "Ajedrez",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/ajedrez/1.jpg",
+        "/fotos/juegos-de-mesa-y-sensoriales/ajedrez/2.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/clickers",
+      "nombre": "Clickers",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/clickers/1.jpg",
+        "/fotos/juegos-de-mesa-y-sensoriales/clickers/2.jpg",
+        "/fotos/juegos-de-mesa-y-sensoriales/clickers/3.jpg",
+        "/fotos/juegos-de-mesa-y-sensoriales/clickers/4.jpg",
+        "/fotos/juegos-de-mesa-y-sensoriales/clickers/5.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/rush-hour",
+      "nombre": "Rush Hour",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/rush-hour/1.jpg",
+        "/fotos/juegos-de-mesa-y-sensoriales/rush-hour/2.jpg",
+        "/fotos/juegos-de-mesa-y-sensoriales/rush-hour/3.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/tetratower",
+      "nombre": "Tetratower",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/tetratower/1.jpg",
+        "/fotos/juegos-de-mesa-y-sensoriales/tetratower/2.jpg"
+      ]
+    }
+  ]
+}
