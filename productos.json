@@ -56,7 +56,7 @@
   },
   {
     "id": 6,
-    "nombre": "Llaveros General",
+    "nombre": "Llaveros Clubes",
     "categoria": "",
     "medidas": "",
     "material": "",
@@ -89,7 +89,7 @@
   },
   {
     "id": 9,
-    "nombre": "Payana",
+    "nombre": "Payana Juegos del Calamar",
     "categoria": "",
     "medidas": "",
     "material": "",
@@ -133,28 +133,6 @@
   },
   {
     "id": 13,
-    "nombre": "Laberinto Negro",
-    "categoria": "",
-    "medidas": "",
-    "material": "",
-    "precio": 12000,
-    "descripcion": "Consultanos por medidas, colores y personalización.",
-    "imagen": "",
-    "destacado": false
-  },
-  {
-    "id": 14,
-    "nombre": "Laberinto Esponja",
-    "categoria": "",
-    "medidas": "",
-    "material": "",
-    "precio": 7000,
-    "descripcion": "Consultanos por medidas, colores y personalización.",
-    "imagen": "",
-    "destacado": false
-  },
-  {
-    "id": 15,
     "nombre": "Senku",
     "categoria": "",
     "medidas": "",
@@ -165,7 +143,7 @@
     "destacado": false
   },
   {
-    "id": 16,
+    "id": 14,
     "nombre": "Katana",
     "categoria": "",
     "medidas": "",
@@ -176,23 +154,45 @@
     "destacado": false
   },
   {
-    "id": 17,
-    "nombre": "Yoyo",
+    "id": 15,
+    "nombre": "Arbolito Pino 17cm",
     "categoria": "",
     "medidas": "",
     "material": "",
-    "precio": 5000,
+    "precio": null,
+    "descripcion": "Consultanos por medidas, colores y personalización.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 16,
+    "nombre": "Arbolito minimalista",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": null,
+    "descripcion": "Consultanos por medidas, colores y personalización.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 17,
+    "nombre": "Copa del Mundo",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": null,
     "descripcion": "Consultanos por medidas, colores y personalización.",
     "imagen": "",
     "destacado": false
   },
   {
     "id": 18,
-    "nombre": "Puzzle",
+    "nombre": "Dinosaurios para Armar",
     "categoria": "",
     "medidas": "",
     "material": "",
-    "precio": 9000,
+    "precio": 4000,
     "descripcion": "Consultanos por medidas, colores y personalización.",
     "imagen": "",
     "destacado": false

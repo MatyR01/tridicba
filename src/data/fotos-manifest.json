@@ -42,78 +42,6 @@
       ]
     },
     {
-      "id": "fechas-especiales/adorno-bolas-para-arbolito",
-      "nombre": "Adorno Bolas para Arbolito",
-      "categoria": "Fechas Especiales",
-      "grupo": "Navidad",
-      "fotos": [
-        "/fotos/fechas-especiales/adorno-bolas-para-arbolito/1.jpg"
-      ]
-    },
-    {
-      "id": "fechas-especiales/adorno-con-nombre",
-      "nombre": "Adorno con Nombre",
-      "categoria": "Fechas Especiales",
-      "grupo": "Navidad",
-      "fotos": [
-        "/fotos/fechas-especiales/adorno-con-nombre/1.jpg"
-      ]
-    },
-    {
-      "id": "fechas-especiales/adorno-galleta-de-jengibre",
-      "nombre": "Adorno Galleta de Jengibre",
-      "categoria": "Fechas Especiales",
-      "grupo": "Navidad",
-      "fotos": [
-        "/fotos/fechas-especiales/adorno-galleta-de-jengibre/1.jpg"
-      ]
-    },
-    {
-      "id": "fechas-especiales/adorno-giratorio-con-nombre",
-      "nombre": "Adorno Giratorio con Nombre",
-      "categoria": "Fechas Especiales",
-      "grupo": "Navidad",
-      "fotos": [
-        "/fotos/fechas-especiales/adorno-giratorio-con-nombre/1.jpg"
-      ]
-    },
-    {
-      "id": "fechas-especiales/adorno-muneco-de-nieve",
-      "nombre": "Adorno Muñeco de Nieve",
-      "categoria": "Fechas Especiales",
-      "grupo": "Navidad",
-      "fotos": [
-        "/fotos/fechas-especiales/adorno-muneco-de-nieve/1.jpg"
-      ]
-    },
-    {
-      "id": "fechas-especiales/adorno-papa-noel",
-      "nombre": "Adorno Papa Noel",
-      "categoria": "Fechas Especiales",
-      "grupo": "Navidad",
-      "fotos": [
-        "/fotos/fechas-especiales/adorno-papa-noel/1.jpg"
-      ]
-    },
-    {
-      "id": "fechas-especiales/adorno-para-gato",
-      "nombre": "Adorno para Gato",
-      "categoria": "Fechas Especiales",
-      "grupo": "Navidad",
-      "fotos": [
-        "/fotos/fechas-especiales/adorno-para-gato/1.jpg"
-      ]
-    },
-    {
-      "id": "fechas-especiales/adorno-para-perro",
-      "nombre": "Adorno para Perro",
-      "categoria": "Fechas Especiales",
-      "grupo": "Navidad",
-      "fotos": [
-        "/fotos/fechas-especiales/adorno-para-perro/1.jpg"
-      ]
-    },
-    {
       "id": "fechas-especiales/arbol-pino-de-navidad",
       "nombre": "Arbol Pino de Navidad",
       "categoria": "Fechas Especiales",
@@ -129,6 +57,22 @@
       "grupo": "Navidad",
       "fotos": [
         "/fotos/fechas-especiales/arbolito-minimalista/1.jpg"
+      ]
+    },
+    {
+      "id": "fechas-especiales/adornos-arbolito",
+      "nombre": "Adornos Arbolito",
+      "categoria": "Fechas Especiales",
+      "grupo": "Navidad",
+      "fotos": [
+        "/fotos/fechas-especiales/adornos-arbolito/1.jpg",
+        "/fotos/fechas-especiales/adornos-arbolito/2.jpg",
+        "/fotos/fechas-especiales/adornos-arbolito/3.jpg",
+        "/fotos/fechas-especiales/adornos-arbolito/4.jpg",
+        "/fotos/fechas-especiales/adornos-arbolito/5.jpg",
+        "/fotos/fechas-especiales/adornos-arbolito/6.jpg",
+        "/fotos/fechas-especiales/adornos-arbolito/7.jpg",
+        "/fotos/fechas-especiales/adornos-arbolito/8.jpg"
       ]
     },
     {
@@ -156,7 +100,19 @@
         "/fotos/figuras-y-coleccionables/dinosaurios/5.jpg",
         "/fotos/figuras-y-coleccionables/dinosaurios/6.jpg",
         "/fotos/figuras-y-coleccionables/dinosaurios/7.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/8.jpg"
+        "/fotos/figuras-y-coleccionables/dinosaurios/8.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/9.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/10.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/11.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/12.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/13.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/14.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/15.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/16.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/17.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/18.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/19.jpg",
+        "/fotos/figuras-y-coleccionables/dinosaurios/20.jpg"
       ]
     },
     {
@@ -227,14 +183,6 @@
         "/fotos/hogar-jarras-y-vasos/jarras-clubes-de-cba/2.jpg",
         "/fotos/hogar-jarras-y-vasos/jarras-clubes-de-cba/3.jpg",
         "/fotos/hogar-jarras-y-vasos/jarras-clubes-de-cba/4.jpg"
-      ]
-    },
-    {
-      "id": "juegos-de-mesa-y-sensoriales/abalone",
-      "nombre": "Abalone",
-      "categoria": "Juegos de Mesa y Sensoriales",
-      "fotos": [
-        "/fotos/juegos-de-mesa-y-sensoriales/abalone/1.jpg"
       ]
     },
     {

@@ -1,5 +1,5 @@
 ﻿const WHATSAPP = '5493516792298';
-const VERSION = '6'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const VERSION = '7'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmKznroV7Qwc-5o8PSI3NuwoEqobCMULWFNAIIbA9H2kK5cVBe-rRACgN9gxvpTs2Yood3WPG3tYq5/pub?gid=1643898164&single=true&output=csv';
 const IMG_DEFAULT = 'Fotos/placeholder.svg';
 const DESC_DEFAULT = 'Consultanos por medidas, colores y personalización.';
@@ -31,7 +31,7 @@ let categoria = 'Todos';
 let texto = '';
 
 const $ = (id) => document.getElementById(id);
-const precioFmt = (n) => '$' + Number(n).toLocaleString('es-AR');
+const precioFmt = (n) => (n === null || n === undefined || n === '' || !Number.isFinite(Number(n)) ? 'Consultar precio' : '$' + Number(n).toLocaleString('es-AR'));
 const portada = (p) => urlFoto(p.fotos[0] || IMG_DEFAULT);
 const sel = {};
 const opcion = (p) => (p.opciones && p.opciones.length ? p.opciones[sel[p.id] || 0] : null);
@@ -40,9 +40,12 @@ const medidaDe = (p) => (opcion(p) ? opcion(p).etiqueta : p.medidas);
 const selectHtml = (p) => !p.opciones ? '' : `<label class="no-print block text-xs font-medium text-slate-500 dark:text-slate-400">Elegí tamaño / capacidad
   <select data-sel="${p.id}" class="mt-1 w-full py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-base text-slate-800 dark:text-slate-100">
   ${p.opciones.map((o, i) => `<option value="${i}" ${i === (sel[p.id] || 0) ? 'selected' : ''}>${esc(o.etiqueta)} — ${precioFmt(o.precio)}</option>`).join('')}</select></label>`;
-const waLink = (p) =>
-  `https://wa.me/${WHATSAPP}?text=` +
-  encodeURIComponent(`Hola! Quisiera consultar por "${p.nombre}" ${medidaDe(p) ? '(medidas: ' + medidaDe(p) + ') ' : ''}- ${precioFmt(precioDe(p))}. ¿Está disponible?`);
+const waLink = (p) => {
+  const pr = precioDe(p);
+  const prTxt = pr !== null && pr !== undefined && Number.isFinite(Number(pr)) ? ` - ${precioFmt(pr)}` : '';
+  return `https://wa.me/${WHATSAPP}?text=` +
+    encodeURIComponent(`Hola! Quisiera consultar por "${p.nombre}"${medidaDe(p) ? ' (medidas: ' + medidaDe(p) + ')' : ''}${prTxt}. ¿Está disponible?`);
+};
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
 const icons = () => window.lucide && lucide.createIcons();
@@ -236,9 +239,10 @@ async function cargarManifest() {
 }
 
 const PALABRAS_VACIAS = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'y', 'para', 'con', 'en', 'un', 'una', 'por']);
+const ALIAS_PALABRA = { arbolito: 'arbol', arbolitos: 'arbol' };
 const palabras = (s) => new Set(norm(s).replace(/[^a-z0-9\s]/g, ' ').split(/\s+/)
-  .filter((t) => t && !PALABRAS_VACIAS.has(t))
-  .map((t) => (t.length > 3 && t.endsWith('s') ? t.slice(0, -1) : t))); // jarras = jarra
+  .filter((t) => t && !PALABRAS_VACIAS.has(t) && !/^\d+(cm|mm|ml|gr?|kg)$/.test(t))
+  .map((t) => ALIAS_PALABRA[t] || (t.length > 3 && t.endsWith('s') ? t.slice(0, -1) : t))); // jarras = jarra
 
 // 1) "pista" (columna imagen/foto de la planilla) con el nombre o id del manifiesto
 // 2) nombre igual; 3) todas las palabras de uno están en el otro (gana el más parecido)
@@ -292,15 +296,17 @@ function parseCSV(texto) {
 
 // Formato argentino: "$18.000,00" -> 18000 (punto = miles, coma = decimales)
 function parsePrecioAR(s) {
-  const limpio = String(s || '').replace(/[^0-9,.-]/g, '').replace(/\./g, '').replace(',', '.');
+  const txt = String(s || '').trim();
+  if (!txt || txt.startsWith('#')) return null;
+  const limpio = txt.replace(/[^0-9,.-]/g, '').replace(/\./g, '').replace(',', '.');
   const n = parseFloat(limpio);
-  return Number.isFinite(n) ? n : null;
+  return Number.isFinite(n) && n > 0 ? n : null;
 }
 
 function campoDe(h) {
   const k = norm(h).trim();
   if (k.startsWith('nombre')) return 'nombre';
-  if (k.startsWith('precio')) return 'precio';
+  if (k.startsWith('precio') && !k.includes('reventa')) return 'precio';
   if (k.startsWith('categoria')) return 'categoria';
   if (k.startsWith('medida') || k.startsWith('capacidad')) return 'medidas';
   if (k.startsWith('material')) return 'material';
@@ -333,11 +339,10 @@ async function cargarDesdeSheet() {
     const out = [];
     filas.slice(1).forEach((f) => {
       const d = {};
-      cols.forEach((c, i) => { if (c) d[c] = (f[i] || '').trim(); });
-      if (!d.nombre || norm(d.nombre).startsWith('presupuesto')) return;
+      cols.forEach((c, i) => { if (c && !(c in d)) d[c] = (f[i] || '').trim(); });
+      if (!d.nombre || d.nombre.startsWith('#') || norm(d.nombre).startsWith('presupuesto')) return;
       if ('visible' in d && norm(d.visible) === 'no') return;
       const precio = parsePrecioAR(d.precio);
-      if (precio === null) return;
       const n = norm(d.nombre).trim();
       const base = ref.find((x) => norm(x.nombre).trim() === n) || {};
       const fo = fotosDe(d.nombre, d.imagen || base.imagen);
