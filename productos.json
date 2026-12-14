@@ -155,6 +155,94 @@
   },
   {
     "id": 15,
+    "nombre": "Centro de Mesa Navideño",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": 12000,
+    "descripcion": "Consultanos por medidas, colores y personalización.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 16,
+    "nombre": "Ángulos",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": 20000,
+    "descripcion": "Consultanos por medidas, colores y personalización.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 17,
+    "nombre": "Fracciones",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": 9000,
+    "descripcion": "Consultanos por medidas, colores y personalización.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 18,
+    "nombre": "Regla Ayuda Acentuación",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": 4000,
+    "descripcion": "Consultanos por medidas, colores y personalización.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 19,
+    "nombre": "Tabla Pitagorica",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": 12000,
+    "descripcion": "Consultanos por medidas, colores y personalización.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 20,
+    "nombre": "Adorno Arbolito",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": 1000,
+    "descripcion": "Consultanos por medidas, colores y personalización.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 21,
+    "nombre": "Arbolito Pino 9cm",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": null,
+    "descripcion": "Consultanos por medidas, colores y personalización.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 22,
+    "nombre": "Arbolito Pino 13cm",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": null,
+    "descripcion": "Consultanos por medidas, colores y personalización.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 23,
     "nombre": "Arbolito Pino 17cm",
     "categoria": "",
     "medidas": "",
@@ -165,7 +253,7 @@
     "destacado": false
   },
   {
-    "id": 16,
+    "id": 24,
     "nombre": "Arbolito minimalista",
     "categoria": "",
     "medidas": "",
@@ -176,7 +264,7 @@
     "destacado": false
   },
   {
-    "id": 17,
+    "id": 25,
     "nombre": "Copa del Mundo",
     "categoria": "",
     "medidas": "",
@@ -187,7 +275,7 @@
     "destacado": false
   },
   {
-    "id": 18,
+    "id": 26,
     "nombre": "Dinosaurios para Armar",
     "categoria": "",
     "medidas": "",
