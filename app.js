@@ -1,5 +1,5 @@
 ﻿const WHATSAPP = '5493516792298';
-const VERSION = '7'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const VERSION = '8'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmKznroV7Qwc-5o8PSI3NuwoEqobCMULWFNAIIbA9H2kK5cVBe-rRACgN9gxvpTs2Yood3WPG3tYq5/pub?gid=1643898164&single=true&output=csv';
 const IMG_DEFAULT = 'Fotos/placeholder.svg';
 const DESC_DEFAULT = 'Consultanos por medidas, colores y personalización.';
@@ -268,9 +268,30 @@ function buscarEnManifest(nombre, pista) {
 
 function fotosDe(nombre, imagen) {
   const m = buscarEnManifest(nombre, imagen);
-  if (m) return { fotos: m.fotos, categoria: m.categoria };
-  if (imagen) return { fotos: [/^(https?:|Fotos\/|public\/|\/)/i.test(imagen) ? imagen : 'Fotos/' + imagen], categoria: '' };
-  return { fotos: [IMG_DEFAULT], categoria: '' };
+  if (m) return { fotos: m.fotos, categoria: m.categoria, manifestId: m.id };
+  if (imagen) return { fotos: [/^(https?:|Fotos\/|public\/|\/)/i.test(imagen) ? imagen : 'Fotos/' + imagen], categoria: '', manifestId: null };
+  return { fotos: [IMG_DEFAULT], categoria: '', manifestId: null };
+}
+
+// Agrega productos del manifiesto de categorías que queremos mostrar aunque todavía no tengan fila en el Sheet (evita duplicados si ya matchearon)
+const CATEGORIAS_DESDE_FOTOS = new Set(['Educacion']);
+function completarDesdeManifest(lista, usadosManifest) {
+  let nextId = 3000;
+  for (const m of manifest) {
+    if (!CATEGORIAS_DESDE_FOTOS.has(m.categoria) || usadosManifest.has(m.id)) continue;
+    lista.push({
+      id: nextId++,
+      nombre: m.nombre,
+      categoria: m.categoria,
+      medidas: '',
+      material: '',
+      descripcion: DESC_DEFAULT,
+      fotos: m.fotos,
+      destacado: false,
+      precio: null,
+    });
+  }
+  return lista;
 }
 
 // ===== Carga de datos: Google Sheets (CSV) con respaldo en productos.json =====
@@ -337,6 +358,7 @@ async function cargarDesdeSheet() {
     let ref = [];
     try { ref = await cargarRespaldo(); } catch (e) { /* sin datos de referencia */ }
     const out = [];
+    const usados = new Set();
     filas.slice(1).forEach((f) => {
       const d = {};
       cols.forEach((c, i) => { if (c && !(c in d)) d[c] = (f[i] || '').trim(); });
@@ -346,6 +368,7 @@ async function cargarDesdeSheet() {
       const n = norm(d.nombre).trim();
       const base = ref.find((x) => norm(x.nombre).trim() === n) || {};
       const fo = fotosDe(d.nombre, d.imagen || base.imagen);
+      if (fo.manifestId) usados.add(fo.manifestId);
       out.push({
         id: base.id || 1000 + out.length,
         nombre: d.nombre,
@@ -359,14 +382,16 @@ async function cargarDesdeSheet() {
       });
     });
     if (!out.length) throw new Error('CSV sin productos válidos');
-    return out;
+    return completarDesdeManifest(out, usados);
   } finally { clearTimeout(t); }
 }
 
 async function productosDeRespaldo() {
   const lista = await cargarRespaldo();
-  return lista.map((p, i) => {
+  const usados = new Set();
+  const out = lista.map((p, i) => {
     const fo = fotosDe(p.nombre, p.imagen);
+    if (fo.manifestId) usados.add(fo.manifestId);
     return {
       ...p,
       id: p.id ?? 2000 + i,
@@ -378,6 +403,7 @@ async function productosDeRespaldo() {
       destacado: !!p.destacado,
     };
   });
+  return completarDesdeManifest(out, usados);
 }
 
 async function cargarProductos() {
