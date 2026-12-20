@@ -4,7 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Tridi · Impresión 3D y Diseño a medida</title>
-  <meta name="description" content="Catálogo de productos de Tridi: impresión 3D y diseño a medida.">
+  <meta name="description" content="Catálogo de productos de Tridi: impresión 3D y diseño a medida en Córdoba. Jarras, juegos de mesa, educativos, figuras y personalizados.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tridi · Impresión 3D y Diseño a medida">
+  <meta property="og:description" content="Catálogo online de Tridi (Córdoba): jarras térmicas, juegos de mesa, material educativo, figuras y diseños a medida. Pedí directo por WhatsApp.">
+  <meta property="og:image" content="https://tridicba.vercel.app/Fotos/437315767_987136896484699_7625199062414079034_n.jpeg">
   <script>
     // Aplicar tema antes de renderizar (evita parpadeo)
     (function () {
@@ -17,7 +21,7 @@
     tailwind.config = { darkMode: 'class', theme: { extend: { fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'] } } } };
   </script>
   <script src="https://unpkg.com/lucide@latest"></script>
-  <link rel="stylesheet" href="styles.css?v=9">
+  <link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased min-h-screen">
 
@@ -54,10 +58,18 @@
 
   <div class="no-print sticky top-0 z-30 bg-slate-50/90 dark:bg-slate-950/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
     <div class="max-w-6xl mx-auto px-4 py-3 space-y-3">
-      <div class="relative">
-        <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
-        <input id="buscar" type="search" placeholder="Buscar producto por nombre…" autocomplete="off"
-          class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base">
+      <div class="flex items-center gap-2">
+        <div class="relative flex-1">
+          <i data-lucide="search" class="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+          <input id="buscar" type="search" placeholder="Buscar producto por nombre…" autocomplete="off"
+            class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 focus:outline-none focus:ring-2 focus:ring-indigo-500 text-base">
+        </div>
+        <button id="btn-carrito-top" type="button" aria-label="Abrir mi pedido"
+          class="relative shrink-0 inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-sm transition">
+          <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+          <span class="hidden sm:inline">Mi pedido</span>
+          <span id="badge-top" class="hidden min-w-[1.25rem] h-5 px-1.5 rounded-full bg-amber-400 text-amber-950 text-xs font-extrabold inline-flex items-center justify-center">0</span>
+        </button>
       </div>
       <div id="filtros" class="flex gap-2 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:px-0 sm:flex-wrap"></div>
     </div>
@@ -70,8 +82,81 @@
     <p id="error" class="hidden text-center py-16 text-red-600"></p>
   </main>
 
-  <footer class="text-center text-sm text-slate-500 dark:text-slate-400 py-8">
-    © <span id="anio"></span> Tridi · Impresión 3D y Diseño a medida · Precios en pesos argentinos, sujetos a cambios.
+  <!-- Confianza: Pagos, Envíos y Preguntas Frecuentes -->
+  <section class="no-print max-w-6xl mx-auto px-4 pt-6 pb-10 space-y-8 border-t border-slate-200 dark:border-slate-800 mt-8">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4">
+        <div class="p-3 rounded-xl bg-indigo-100 text-indigo-600 dark:bg-indigo-900/40 dark:text-indigo-300 shrink-0">
+          <i data-lucide="credit-card" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="font-bold text-base">Medios de pago</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">MercadoPago, transferencia bancaria y efectivo al retirar.</p>
+        </div>
+      </div>
+      <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4">
+        <div class="p-3 rounded-xl bg-emerald-100 text-emerald-600 dark:bg-emerald-900/40 dark:text-emerald-300 shrink-0">
+          <i data-lucide="truck" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="font-bold text-base">Envíos y retiro</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Retiro en Córdoba Capital (a coordinar) y envíos a todo el país.</p>
+        </div>
+      </div>
+      <div class="p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-start gap-4">
+        <div class="p-3 rounded-xl bg-amber-100 text-amber-700 dark:bg-amber-900/40 dark:text-amber-300 shrink-0">
+          <i data-lucide="store" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <h2 class="font-bold text-base">A pedido y mayorista</h2>
+          <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Imprimimos a medida y ofrecemos precios especiales para tiendas y souvenirs.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="max-w-3xl mx-auto">
+      <h2 class="text-xl sm:text-2xl font-extrabold text-center mb-4">Preguntas frecuentes</h2>
+      <div class="space-y-2.5">
+        <details class="faq-item group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-semibold list-none">
+            <span>¿Cuánto demora la entrega de un pedido?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 shrink-0 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="px-4 pb-4 text-sm text-slate-600 dark:text-slate-400">Trabajamos a pedido y en stock rotativo. La mayoría de las piezas se imprimen en 24 a 72 horas hábiles según tamaño, colores y cantidad.</p>
+        </details>
+        <details class="faq-item group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-semibold list-none">
+            <span>¿Cómo hago para comprar varios productos juntos?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 shrink-0 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="px-4 pb-4 text-sm text-slate-600 dark:text-slate-400">Tocá <strong>"Agregar al pedido"</strong> en los artículos que te interesen, revisá las cantidades en <strong>Mi pedido</strong> y enviá la lista completa en un solo mensaje de WhatsApp.</p>
+        </details>
+        <details class="faq-item group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-semibold list-none">
+            <span>¿Hacen diseños personalizados o imprimen archivos propios?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 shrink-0 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="px-4 pb-4 text-sm text-slate-600 dark:text-slate-400">¡Sí! Podemos personalizar nombres, escudos, medidas y colores, o cotizarte directamente si ya tenés un archivo <code>.STL</code> o <code>.3MF</code>. Escribinos por WhatsApp con tu idea.</p>
+        </details>
+        <details class="faq-item group rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+          <summary class="flex items-center justify-between gap-4 p-4 cursor-pointer font-semibold list-none">
+            <span>¿Tienen precios mayoristas para tiendas o eventos?</span>
+            <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400 shrink-0 transition-transform group-open:rotate-180"></i>
+          </summary>
+          <p class="px-4 pb-4 text-sm text-slate-600 dark:text-slate-400">Sí, contamos con lista de precios para reventa en comercios y descuentos por cantidad para souvenirs, cumpleaños y regalos corporativos.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-slate-200 dark:border-slate-800 py-8 px-4 text-center text-sm text-slate-500 dark:text-slate-400 space-y-3">
+    <div class="no-print flex items-center justify-center gap-3">
+      <a href="https://wa.me/5493516792298?text=Hola%20Tridi!%20Quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener"
+        class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-green-600 hover:bg-green-700 text-white font-semibold transition">
+        <i data-lucide="message-circle" class="w-4 h-4"></i> WhatsApp · +54 9 351 679-2298
+      </a>
+    </div>
+    <p>© <span id="anio"></span> Tridi · Impresión 3D y Diseño a medida · Córdoba, Argentina · Precios en pesos argentinos, sujetos a cambios.</p>
   </footer>
 
   <!-- Modal -->
@@ -101,8 +186,18 @@
             </div>
             <div id="m-sel"></div>
             <p id="m-desc" class="text-slate-600 dark:text-slate-300"></p>
-            <a id="m-wa" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold">
-              <i data-lucide="message-circle" class="w-5 h-5"></i> Consultar por WhatsApp
+            <div class="flex items-center gap-2 pt-1">
+              <div class="inline-flex items-center rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-800">
+                <button id="m-qty-dec" type="button" aria-label="Quitar uno" class="px-3 py-2.5 text-lg font-bold hover:text-indigo-600">−</button>
+                <span id="m-qty" class="w-8 text-center font-bold">1</span>
+                <button id="m-qty-inc" type="button" aria-label="Sumar uno" class="px-3 py-2.5 text-lg font-bold hover:text-indigo-600">+</button>
+              </div>
+              <button id="m-add" type="button" class="flex-1 flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold transition">
+                <i data-lucide="shopping-bag" class="w-5 h-5"></i> Agregar al pedido
+              </button>
+            </div>
+            <a id="m-wa" target="_blank" rel="noopener" class="flex items-center justify-center gap-2 w-full py-2.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold text-sm transition">
+              <i data-lucide="message-circle" class="w-5 h-5"></i> Pedir directo por WhatsApp
             </a>
           </div>
         </div>
@@ -110,6 +205,54 @@
     </div>
   </div>
 
-  <script src="app.js?v=9"></script>
+  <!-- Botones flotantes (Carrito + WhatsApp) -->
+  <div class="no-print fixed bottom-4 right-4 z-40 flex flex-col items-end gap-2.5">
+    <button id="btn-carrito-fab" type="button" aria-label="Ver mi pedido"
+      class="hidden items-center gap-2 px-4 py-3 rounded-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold shadow-xl transition hover:scale-105">
+      <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+      <span id="fab-texto">Mi pedido</span>
+      <span id="badge-fab" class="min-w-[1.35rem] h-5 px-1.5 rounded-full bg-amber-400 text-amber-950 text-xs font-extrabold inline-flex items-center justify-center">0</span>
+    </button>
+    <a href="https://wa.me/5493516792298?text=Hola%20Tridi!%20Quisiera%20hacer%20una%20consulta" target="_blank" rel="noopener" aria-label="Escribir por WhatsApp"
+      class="p-3.5 rounded-full bg-green-600 hover:bg-green-700 text-white shadow-xl transition hover:scale-105">
+      <i data-lucide="message-circle" class="w-6 h-6"></i>
+    </a>
+  </div>
+
+  <!-- Drawer Mi Pedido (Carrito por WhatsApp) -->
+  <div id="carrito-drawer" class="no-print hidden fixed inset-0 z-50 bg-black/60" role="dialog" aria-modal="true" aria-label="Mi pedido">
+    <div class="absolute inset-y-0 right-0 w-full max-w-md bg-white dark:bg-slate-900 shadow-2xl flex flex-col">
+      <div class="p-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="text-lg font-extrabold flex items-center gap-2">
+          <i data-lucide="shopping-bag" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i> Mi pedido
+        </h2>
+        <button id="cerrar-carrito" type="button" aria-label="Cerrar pedido" class="p-2 rounded-full hover:bg-slate-100 dark:hover:bg-slate-800">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div id="carrito-lista" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+      <div id="carrito-vacio" class="hidden flex-1 flex flex-col items-center justify-center p-8 text-center text-slate-500 dark:text-slate-400 gap-3">
+        <i data-lucide="shopping-bag" class="w-12 h-12 opacity-40"></i>
+        <p class="font-semibold">Tu pedido está vacío</p>
+        <p class="text-sm">Tocá "Agregar al pedido" en los productos que quieras y mandá todo junto por WhatsApp.</p>
+      </div>
+      <div id="carrito-pie" class="p-4 border-t border-slate-200 dark:border-slate-800 space-y-3 bg-slate-50 dark:bg-slate-950/60">
+        <div class="flex items-baseline justify-between">
+          <span class="text-sm text-slate-600 dark:text-slate-400">Total estimado</span>
+          <span id="carrito-total" class="text-2xl font-extrabold text-emerald-600 dark:text-emerald-400">$0</span>
+        </div>
+        <p id="carrito-nota" class="hidden text-xs text-amber-600 dark:text-amber-400">* Incluye artículos con precio a consultar.</p>
+        <a id="carrito-wa" target="_blank" rel="noopener"
+          class="flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-green-600 hover:bg-green-700 text-white font-bold shadow-md transition">
+          <i data-lucide="message-circle" class="w-5 h-5"></i> Enviar pedido por WhatsApp
+        </a>
+        <button id="carrito-vaciar" type="button" class="w-full py-2 text-xs font-semibold text-slate-500 hover:text-red-600 transition">
+          Vaciar pedido
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js?v=12"></script>
 </body>
 </html>

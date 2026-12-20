@@ -1,5 +1,5 @@
 ﻿const WHATSAPP = '5493516792298';
-const VERSION = '9'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const VERSION = '12'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmKznroV7Qwc-5o8PSI3NuwoEqobCMULWFNAIIbA9H2kK5cVBe-rRACgN9gxvpTs2Yood3WPG3tYq5/pub?gid=1643898164&single=true&output=csv';
 const IMG_DEFAULT = 'Fotos/placeholder.svg';
 const DESC_DEFAULT = 'Consultanos por medidas, colores y personalización.';
@@ -15,7 +15,7 @@ const ORDEN_CATEGORIAS = ['Educacion', 'Fechas Especiales', 'Figuras y Coleccion
 // Categoría automática según palabras del nombre (solo si no hay foto en el manifiesto ni columna "categoria" en la planilla). Se evalúa en orden.
 const CATEGORIAS_AUTO = [
   ['Llaveros y Souvenirs', ['llavero', 'souvenir']],
-  ['Hogar, Jarras y Vasos', ['jarra', 'chopp', 'vaso', 'taza', 'maceta', 'cuadro', 'lampara', 'calendario', 'portarretrato']],
+  ['Hogar, Jarras y Vasos', ['jarra', 'chopp', 'vaso', 'taza', 'maceta', 'cuadro', 'lampara', 'calendario', 'portarretrato', 'sahumerio']],
   ['Fechas Especiales', ['navide', 'mundial', 'copa del mundo', 'halloween', 'pascua', 'dia del', 'reyes']],
   ['Educacion', ['fraccion', 'tabla pitagorica', 'acentua', 'angulo', 'educativ', 'didactic', 'escuela']],
   ['Juegos de Mesa y Sensoriales', ['juego', 'abalone', 'ajedrez', 'tetratower', 'en linea', 'damas', 'tateti', 'ta te ti', 'domino', 'rush hour', 'laberinto', 'puzzle', 'rompecabeza', 'yoyo', 'fidget', 'sensorial', 'clicker', 'memoria']],
@@ -37,9 +37,18 @@ const sel = {};
 const opcion = (p) => (p.opciones && p.opciones.length ? p.opciones[sel[p.id] || 0] : null);
 const precioDe = (p) => (opcion(p) ? opcion(p).precio : p.precio);
 const medidaDe = (p) => (opcion(p) ? opcion(p).etiqueta : p.medidas);
-const selectHtml = (p) => !p.opciones ? '' : `<label class="no-print block text-xs font-medium text-slate-500 dark:text-slate-400">Elegí tamaño / capacidad
-  <select data-sel="${p.id}" class="mt-1 w-full py-2.5 px-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 text-base text-slate-800 dark:text-slate-100">
-  ${p.opciones.map((o, i) => `<option value="${i}" ${i === (sel[p.id] || 0) ? 'selected' : ''}>${esc(o.etiqueta)} — ${precioFmt(o.precio)}</option>`).join('')}</select></label>`;
+const BTN_ON = 'bg-indigo-600 border-indigo-600 text-white shadow-sm';
+const BTN_OFF = 'bg-slate-100 dark:bg-slate-800 border-slate-300 dark:border-slate-700 text-slate-700 dark:text-slate-200 hover:border-indigo-400';
+const selectHtml = (p) => !p.opciones ? '' : `<div class="no-print space-y-1.5">
+  <span class="block text-xs font-medium text-slate-500 dark:text-slate-400">${esc(p.etiquetaOpciones || 'Elegí medida')}</span>
+  <div class="flex flex-wrap gap-1.5" role="group" aria-label="${esc(p.etiquetaOpciones || 'Elegí medida')}">
+    ${p.opciones.map((o, i) => {
+      const act = i === (sel[p.id] || 0);
+      return `<button type="button" data-op-id="${p.id}" data-op-i="${i}" aria-pressed="${act}"
+        class="px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${act ? BTN_ON : BTN_OFF}">${esc(o.etiqueta)}</button>`;
+    }).join('')}
+  </div>
+</div>`;
 const waLink = (p) => {
   const pr = precioDe(p);
   const prTxt = pr !== null && pr !== undefined && Number.isFinite(Number(pr)) ? ` - ${precioFmt(pr)}` : '';
@@ -88,13 +97,20 @@ function renderGrilla() {
         <p class="desc text-sm text-slate-600 dark:text-slate-400 line-clamp-2">${esc(p.descripcion)}</p>
         <div class="mt-auto pt-2">
           <p class="precio text-2xl font-extrabold text-emerald-600 dark:text-emerald-400 mb-3">${precioFmt(precioDe(p))}</p>
-          <a data-wa href="${waLink(p)}" target="_blank" rel="noopener" class="no-print flex items-center justify-center gap-2 w-full py-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold">
-            <i data-lucide="message-circle" class="w-5 h-5"></i> Consultar por WhatsApp
-          </a>
+          <div class="no-print flex gap-2">
+            <button type="button" data-add="${p.id}" class="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm transition">
+              <i data-lucide="shopping-bag" class="w-4 h-4"></i> <span>Agregar</span>
+            </button>
+            <a data-wa href="${waLink(p)}" target="_blank" rel="noopener" aria-label="Consultar ${esc(p.nombre)} por WhatsApp"
+              class="shrink-0 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-green-600 hover:bg-green-700 text-white font-semibold text-sm transition">
+              <i data-lucide="message-circle" class="w-4 h-4"></i>
+            </a>
+          </div>
         </div>
       </div>
     </article>`).join('');
   icons();
+  renderCarrito();
 }
 
 // ===== Galería del modal =====
@@ -138,12 +154,15 @@ function abrirModal(id) {
   $('m-desc').textContent = p.descripcion;
   $('m-sel').innerHTML = selectHtml(p);
   modalId = id;
+  modalQty = 1;
+  $('m-qty').textContent = '1';
   refrescarModal(p);
   $('modal').classList.remove('hidden');
   document.body.classList.add('overflow-hidden');
   $('modal').scrollTop = 0;
 }
 let modalId = null;
+let modalQty = 1;
 function refrescarModal(p) {
   $('m-precio').textContent = precioFmt(precioDe(p));
   $('m-medidas').textContent = 'Medidas: ' + medidaDe(p);
@@ -153,19 +172,149 @@ function refrescarModal(p) {
 function cambiarOpcion(id, i) {
   sel[id] = Number(i);
   const p = productos.find((x) => x.id === id);
+  if (!p) return;
   const card = document.querySelector(`[data-card="${id}"]`);
   if (card) {
-    card.querySelector('.chip-medida').textContent = medidaDe(p);
+    const chip = card.querySelector('.chip-medida');
+    if (chip) chip.textContent = medidaDe(p);
     card.querySelector('.precio').textContent = precioFmt(precioDe(p));
     card.querySelector('[data-wa]').href = waLink(p);
-    card.querySelector('select').value = i;
   }
-  if (modalId === id) { refrescarModal(p); $('m-sel').querySelector('select').value = i; }
+  document.querySelectorAll(`[data-op-id="${id}"]`).forEach((b) => {
+    const act = Number(b.dataset.opI) === sel[id];
+    b.setAttribute('aria-pressed', String(act));
+    b.className = `px-3 py-1.5 rounded-lg text-xs font-semibold border transition ${act ? BTN_ON : BTN_OFF}`;
+  });
+  if (modalId === id) refrescarModal(p);
 }
 function cerrarModal() {
   modalId = null;
   $('modal').classList.add('hidden');
-  document.body.classList.remove('overflow-hidden');
+  if ($('carrito-drawer').classList.contains('hidden')) document.body.classList.remove('overflow-hidden');
+}
+
+// ===== Carrito de pedido por WhatsApp =====
+let carrito = [];
+try { carrito = JSON.parse(localStorage.getItem('tridi-carrito') || '[]') || []; } catch (e) { carrito = []; }
+const guardarCarrito = () => { try { localStorage.setItem('tridi-carrito', JSON.stringify(carrito)); } catch (e) {} };
+
+function agregarAlCarrito(id, cant = 1, btnEl = null) {
+  const p = productos.find((x) => x.id === id);
+  if (!p) return;
+  const op = opcion(p) ? opcion(p).etiqueta : '';
+  const key = `${p.id}|${op}`;
+  const precio = precioDe(p);
+  const existente = carrito.find((x) => x.key === key);
+  if (existente) {
+    existente.cant += cant;
+    existente.precio = precio;
+  } else {
+    carrito.push({ key, id: p.id, nombre: p.nombre, opcion: op, precio, imagen: portada(p), cant });
+  }
+  guardarCarrito();
+  renderCarrito();
+  if (btnEl) {
+    const orig = btnEl.innerHTML;
+    btnEl.classList.remove('bg-indigo-600', 'hover:bg-indigo-700');
+    btnEl.classList.add('bg-emerald-600');
+    btnEl.innerHTML = '<span>✓ Agregado</span>';
+    setTimeout(() => {
+      btnEl.classList.remove('bg-emerald-600');
+      btnEl.classList.add('bg-indigo-600', 'hover:bg-indigo-700');
+      btnEl.innerHTML = orig;
+      icons();
+    }, 900);
+  }
+}
+
+function cambiarCantCarrito(key, delta) {
+  const item = carrito.find((x) => x.key === key);
+  if (!item) return;
+  item.cant += delta;
+  if (item.cant <= 0) carrito = carrito.filter((x) => x.key !== key);
+  guardarCarrito();
+  renderCarrito();
+}
+
+function vaciarCarrito() {
+  carrito = [];
+  guardarCarrito();
+  renderCarrito();
+}
+
+function waLinkCarrito() {
+  let total = 0, hayConsultar = false;
+  const lineas = carrito.map((it) => {
+    const etq = it.opcion ? ` (${it.opcion})` : '';
+    const tienePrecio = it.precio !== null && it.precio !== undefined && Number.isFinite(Number(it.precio));
+    if (tienePrecio) {
+      const sub = Number(it.precio) * it.cant;
+      total += sub;
+      return `• ${it.cant}x ${it.nombre}${etq} — ${precioFmt(sub)}`;
+    }
+    hayConsultar = true;
+    return `• ${it.cant}x ${it.nombre}${etq} — A consultar`;
+  });
+  const pieTotal = total > 0 ? `\n\nTotal estimado: ${precioFmt(total)}${hayConsultar ? ' (+ artículos a consultar)' : ''}` : '';
+  const msg = `Hola Tridi! Quiero hacer el siguiente pedido:\n\n${lineas.join('\n')}${pieTotal}\n\n¿Cómo coordinamos el pago y la entrega?`;
+  return `https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(msg);
+}
+
+function renderCarrito() {
+  const totalCant = carrito.reduce((acc, it) => acc + it.cant, 0);
+  const totalPesos = carrito.reduce((acc, it) => acc + (Number.isFinite(Number(it.precio)) && it.precio !== null ? Number(it.precio) * it.cant : 0), 0);
+  const hayConsultar = carrito.some((it) => it.precio === null || it.precio === undefined || !Number.isFinite(Number(it.precio)));
+
+  $('badge-top').textContent = String(totalCant);
+  $('badge-top').classList.toggle('hidden', totalCant === 0);
+  $('badge-fab').textContent = String(totalCant);
+  $('fab-texto').textContent = totalPesos > 0 ? precioFmt(totalPesos) : 'Mi pedido';
+  $('btn-carrito-fab').classList.toggle('hidden', totalCant === 0);
+  $('btn-carrito-fab').classList.toggle('inline-flex', totalCant > 0);
+
+  const vacio = carrito.length === 0;
+  $('carrito-vacio').classList.toggle('hidden', !vacio);
+  $('carrito-lista').classList.toggle('hidden', vacio);
+  $('carrito-pie').classList.toggle('hidden', vacio);
+  if (vacio) return;
+
+  $('carrito-lista').innerHTML = carrito.map((it) => {
+    const tienePrecio = it.precio !== null && it.precio !== undefined && Number.isFinite(Number(it.precio));
+    const sub = tienePrecio ? precioFmt(Number(it.precio) * it.cant) : 'Consultar';
+    return `<div class="flex gap-3 p-3 rounded-2xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700">
+      <img src="${esc(it.imagen || IMG_DEFAULT)}" alt="" onerror="${alPlaceholder}" class="w-16 h-16 rounded-xl object-cover shrink-0 bg-slate-200 dark:bg-slate-700">
+      <div class="flex-1 min-w-0">
+        <p class="font-bold text-sm leading-snug truncate">${esc(it.nombre)}</p>
+        ${it.opcion ? `<p class="text-xs text-indigo-600 dark:text-indigo-400 font-medium">${esc(it.opcion)}</p>` : ''}
+        <p class="text-sm font-extrabold text-emerald-600 dark:text-emerald-400 mt-0.5">${sub}</p>
+        <div class="mt-2 flex items-center justify-between">
+          <div class="inline-flex items-center rounded-lg border border-slate-300 dark:border-slate-600 bg-white dark:bg-slate-900 text-sm">
+            <button type="button" data-c-dec="${esc(it.key)}" aria-label="Quitar uno" class="px-2.5 py-0.5 font-bold hover:text-indigo-600">−</button>
+            <span class="px-2 font-bold">${it.cant}</span>
+            <button type="button" data-c-inc="${esc(it.key)}" aria-label="Sumar uno" class="px-2.5 py-0.5 font-bold hover:text-indigo-600">+</button>
+          </div>
+          <button type="button" data-c-del="${esc(it.key)}" aria-label="Eliminar ${esc(it.nombre)}" class="p-1.5 text-slate-400 hover:text-red-500">
+            <i data-lucide="trash-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+
+  $('carrito-total').textContent = totalPesos > 0 ? precioFmt(totalPesos) : 'A consultar';
+  $('carrito-nota').classList.toggle('hidden', !hayConsultar);
+  $('carrito-wa').href = waLinkCarrito();
+  icons();
+}
+
+function abrirCarrito() {
+  renderCarrito();
+  $('carrito-drawer').classList.remove('hidden');
+  document.body.classList.add('overflow-hidden');
+}
+function cerrarCarrito() {
+  $('carrito-drawer').classList.add('hidden');
+  if (modalId === null) document.body.classList.remove('overflow-hidden');
 }
 
 async function init() {
@@ -184,10 +333,26 @@ async function init() {
     const b = e.target.closest('[data-id]');
     if (b) abrirModal(Number(b.dataset.id));
   });
-  document.addEventListener('change', (e) => {
-    const t = e.target.closest('[data-sel]');
-    if (t) cambiarOpcion(Number(t.dataset.sel), t.value);
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-op-id]');
+    if (b) return cambiarOpcion(Number(b.dataset.opId), Number(b.dataset.opI));
+    const add = e.target.closest('[data-add]');
+    if (add) return agregarAlCarrito(Number(add.dataset.add), 1, add);
+    const dec = e.target.closest('[data-c-dec]');
+    if (dec) return cambiarCantCarrito(dec.dataset.cDec, -1);
+    const inc = e.target.closest('[data-c-inc]');
+    if (inc) return cambiarCantCarrito(inc.dataset.cInc, 1);
+    const del = e.target.closest('[data-c-del]');
+    if (del) return cambiarCantCarrito(del.dataset.cDel, -9999);
   });
+  $('m-qty-dec').addEventListener('click', () => { modalQty = Math.max(1, modalQty - 1); $('m-qty').textContent = String(modalQty); });
+  $('m-qty-inc').addEventListener('click', () => { modalQty = Math.min(99, modalQty + 1); $('m-qty').textContent = String(modalQty); });
+  $('m-add').addEventListener('click', (e) => { if (modalId !== null) agregarAlCarrito(modalId, modalQty, e.currentTarget); });
+  $('btn-carrito-top').addEventListener('click', abrirCarrito);
+  $('btn-carrito-fab').addEventListener('click', abrirCarrito);
+  $('cerrar-carrito').addEventListener('click', cerrarCarrito);
+  $('carrito-vaciar').addEventListener('click', vaciarCarrito);
+  $('carrito-drawer').addEventListener('click', (e) => { if (e.target === e.currentTarget) cerrarCarrito(); });
   $('cerrar').addEventListener('click', cerrarModal);
   $('modal').addEventListener('click', (e) => {
     if (e.target === e.currentTarget || e.target.parentElement === e.currentTarget) return cerrarModal();
@@ -197,7 +362,7 @@ async function init() {
     if (th) mostrarFoto(Number(th.dataset.thumb));
   });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') cerrarModal();
+    if (e.key === 'Escape') { cerrarModal(); cerrarCarrito(); }
     if (modalId !== null && galeria.fotos.length > 1) {
       if (e.key === 'ArrowLeft') mostrarFoto(galeria.i - 1);
       if (e.key === 'ArrowRight') mostrarFoto(galeria.i + 1);
@@ -214,6 +379,7 @@ async function init() {
     if (Math.abs(dx) > 40) mostrarFoto(galeria.i + (dx < 0 ? 1 : -1));
   }, { passive: true });
   icons();
+  renderCarrito();
 
   try {
     productos = await cargarProductos();
@@ -275,6 +441,44 @@ function fotosDe(nombre, imagen) {
 
 // Agrega productos del manifiesto de categorías que queremos mostrar aunque todavía no tengan fila en el Sheet (evita duplicados si ya matchearon)
 const CATEGORIAS_DESDE_FOTOS = new Set(['Educacion']);
+// Agrupa productos que comparten nombre base y solo difieren en su altura/medida final (ej. "Arbolito Pino 9cm", "13cm", "17cm")
+function agruparPorMedida(lista) {
+  const reMedida = /^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(cm|mm|ml|l)$/i;
+  const grupos = new Map();
+  const orden = [];
+  for (const p of lista) {
+    const m = !p.opciones && p.nombre.match(reMedida);
+    if (!m) { orden.push({ tipo: 'unico', p }); continue; }
+    const base = m[1].trim();
+    const num = parseFloat(m[2].replace(',', '.'));
+    const unidad = m[3].toLowerCase();
+    const clave = norm(base) + '|' + unidad;
+    if (!grupos.has(clave)) {
+      const g = { base, unidad, items: [] };
+      grupos.set(clave, g);
+      orden.push({ tipo: 'grupo', g });
+    }
+    grupos.get(clave).items.push({ p, num, etiqueta: `${m[2].replace('.', ',')} ${unidad}` });
+  }
+  const res = [];
+  for (const item of orden) {
+    if (item.tipo === 'unico') { res.push(item.p); continue; }
+    const { base, unidad, items } = item.g;
+    if (items.length < 2) { res.push(items[0].p); continue; }
+    items.sort((a, b) => a.num - b.num);
+    const primero = items[0].p;
+    res.push({
+      ...primero,
+      nombre: base,
+      medidas: items.map((x) => x.etiqueta).join(' / '),
+      etiquetaOpciones: unidad === 'ml' || unidad === 'l' ? 'Elegí capacidad' : 'Elegí altura',
+      opciones: items.map((x) => ({ etiqueta: x.etiqueta, precio: x.p.precio })),
+      destacado: items.some((x) => x.p.destacado),
+    });
+  }
+  return res;
+}
+
 function completarDesdeManifest(lista, usadosManifest) {
   let nextId = 3000;
   for (const m of manifest) {
@@ -382,7 +586,7 @@ async function cargarDesdeSheet() {
       });
     });
     if (!out.length) throw new Error('CSV sin productos válidos');
-    return completarDesdeManifest(out, usados);
+    return agruparPorMedida(completarDesdeManifest(out, usados));
   } finally { clearTimeout(t); }
 }
 
@@ -403,7 +607,7 @@ async function productosDeRespaldo() {
       destacado: !!p.destacado,
     };
   });
-  return completarDesdeManifest(out, usados);
+  return agruparPorMedida(completarDesdeManifest(out, usados));
 }
 
 async function cargarProductos() {

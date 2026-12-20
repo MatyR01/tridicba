@@ -1,6 +1,7 @@
 .line-clamp-2 { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
 #filtros { scrollbar-width: none; }
 #filtros::-webkit-scrollbar { display: none; }
+.faq-item summary::-webkit-details-marker { display: none; }
 
 /* ===== Impresión / PDF tipo revista ===== */
 @media print {
