@@ -15,3 +15,6 @@ resumen_impresiones.csv
 # Fotos originales por categoría (pesadas): la web usa las optimizadas de public/fotos
 # (se generan con optimizar_fotos.py). Se mantienen en Fotos/ solo el logo y el placeholder.
 Fotos/*/
+
+# Archivos de impresión / QR locales
+qr_tridi/

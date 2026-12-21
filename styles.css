@@ -2,6 +2,25 @@
 #filtros { scrollbar-width: none; }
 #filtros::-webkit-scrollbar { display: none; }
 .faq-item summary::-webkit-details-marker { display: none; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Navegación */
+.nav-link { padding: .5rem .85rem; border-radius: 9999px; font-size: .9rem; font-weight: 600; color: #475569; transition: background .15s, color .15s; }
+.nav-link:hover { background: #f1f5f9; color: #4f46e5; }
+.nav-link.activo { background: #eef2ff; color: #4f46e5; }
+.dark .nav-link { color: #cbd5e1; }
+.dark .nav-link:hover { background: #1e293b; color: #a5b4fc; }
+.dark .nav-link.activo { background: rgba(99,102,241,.2); color: #c7d2fe; }
+.nav-link-m { display: flex; align-items: center; gap: .75rem; padding: .85rem 1rem; border-radius: .75rem; font-weight: 600; font-size: 1rem; color: #334155; }
+.nav-link-m:hover, .nav-link-m.activo { background: #eef2ff; color: #4f46e5; }
+.dark .nav-link-m { color: #e2e8f0; }
+.dark .nav-link-m:hover, .dark .nav-link-m.activo { background: rgba(99,102,241,.2); color: #c7d2fe; }
+
+/* Campos del formulario */
+.campo { width: 100%; padding: .7rem .85rem; border-radius: .75rem; border: 1px solid #cbd5e1; background: #fff; color: inherit; font-size: 1rem; }
+.campo:focus { outline: none; box-shadow: 0 0 0 2px #6366f1; }
+.dark .campo { background: #0f172a; border-color: #334155; }
 
 /* ===== Impresión / PDF tipo revista ===== */
 @media print {

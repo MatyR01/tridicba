@@ -1,5 +1,5 @@
 ﻿const WHATSAPP = '5493516792298';
-const VERSION = '12'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const VERSION = '14'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmKznroV7Qwc-5o8PSI3NuwoEqobCMULWFNAIIbA9H2kK5cVBe-rRACgN9gxvpTs2Yood3WPG3tYq5/pub?gid=1643898164&single=true&output=csv';
 const IMG_DEFAULT = 'Fotos/placeholder.svg';
 const DESC_DEFAULT = 'Consultanos por medidas, colores y personalización.';
@@ -84,7 +84,7 @@ function renderGrilla() {
       <button type="button" data-id="${p.id}" class="relative block aspect-[4/3] bg-slate-100 dark:bg-slate-800 overflow-hidden group" aria-label="Ver ${esc(p.nombre)}">
         <img src="${esc(portada(p))}" alt="${esc(p.nombre)}" loading="lazy" onerror="${alPlaceholder}" class="w-full h-full object-cover group-hover:scale-105 transition duration-300">
         ${p.destacado ? '<span class="absolute top-2 left-2 px-2 py-1 text-xs font-bold rounded-full bg-amber-400 text-amber-950">★ Destacado</span>' : ''}
-        ${p.fotos.length > 1 ? `<span class="no-print absolute bottom-2 right-2 inline-flex items-center gap-1 px-2 py-1 text-xs font-semibold rounded-full bg-black/60 text-white"><i data-lucide="images" class="w-3.5 h-3.5"></i>${p.fotos.length}</span>` : ''}
+        ${p.fotos.length > 1 ? `<span class="no-print absolute bottom-2 right-2 inline-flex items-center gap-1 px-2.5 py-1 text-xs font-semibold rounded-full bg-black/70 text-white backdrop-blur-sm"><i data-lucide="images" class="w-3.5 h-3.5"></i>${p.fotos.length} fotos</span>` : ''}
       </button>
       <div class="p-4 flex flex-col gap-2 flex-1">
         <span class="text-xs font-semibold uppercase tracking-wide text-indigo-600 dark:text-indigo-400">${esc(p.categoria)}</span>
@@ -317,7 +317,49 @@ function cerrarCarrito() {
   if (modalId === null) document.body.classList.remove('overflow-hidden');
 }
 
+// ===== Navegación (menú móvil + sección activa) =====
+function initNavegacion() {
+  const menu = $('menu-movil'), btn = $('btn-menu');
+  const setMenu = (abierto) => {
+    menu.classList.toggle('hidden', !abierto);
+    btn.setAttribute('aria-expanded', String(abierto));
+    $('ico-menu').classList.toggle('hidden', abierto);
+    $('ico-cerrar-menu').classList.toggle('hidden', !abierto);
+  };
+  btn.addEventListener('click', () => setMenu(menu.classList.contains('hidden')));
+  menu.addEventListener('click', (e) => { if (e.target.closest('a')) setMenu(false); });
+
+  const ids = ['inicio', 'catalogo', 'personalizado', 'nosotros', 'faq'];
+  const marcar = (id) => document.querySelectorAll('[data-nav]').forEach((a) => a.classList.toggle('activo', a.dataset.nav === id));
+  const onScroll = () => {
+    const y = window.scrollY + 140;
+    let actual = 'inicio';
+    for (const id of ids) { const el = document.getElementById(id); if (el && el.offsetTop <= y) actual = id; }
+    if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) actual = 'faq';
+    marcar(actual);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+}
+
+// ===== Formulario de pedido personalizado -> WhatsApp =====
+function initFormPersonalizado() {
+  $('form-personalizado').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const idea = $('p-idea').value.trim();
+    if (!idea) return;
+    const lineas = [`Hola Tridi! Quiero pedir un presupuesto personalizado:`, '', `• Qué quiero: ${idea}`];
+    if ($('p-medida').value.trim()) lineas.push(`• Medida aprox.: ${$('p-medida').value.trim()}`);
+    lineas.push(`• Cantidad: ${$('p-cant').value || 1}`);
+    if ($('p-color').value.trim()) lineas.push(`• Color(es): ${$('p-color').value.trim()}`);
+    if ($('p-archivo').checked) lineas.push('• Ya tengo el archivo STL/3MF (te lo envío por acá)');
+    window.open(`https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(lineas.join('\n')), '_blank', 'noopener');
+  });
+}
+
 async function init() {
+  initNavegacion();
+  initFormPersonalizado();
   $('anio').textContent = new Date().getFullYear();
   $('tema').addEventListener('click', () => {
     const dark = document.documentElement.classList.toggle('dark');
@@ -405,7 +447,7 @@ async function cargarManifest() {
 }
 
 const PALABRAS_VACIAS = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'y', 'para', 'con', 'en', 'un', 'una', 'por']);
-const ALIAS_PALABRA = { arbolito: 'arbol', arbolitos: 'arbol' };
+const ALIAS_PALABRA = { arbolito: 'arbol', arbolitos: 'arbol', calendaio: 'calendario' };
 const palabras = (s) => new Set(norm(s).replace(/[^a-z0-9\s]/g, ' ').split(/\s+/)
   .filter((t) => t && !PALABRAS_VACIAS.has(t) && !/^\d+(cm|mm|ml|gr?|kg)$/.test(t))
   .map((t) => ALIAS_PALABRA[t] || (t.length > 3 && t.endsWith('s') ? t.slice(0, -1) : t))); // jarras = jarra

@@ -137,6 +137,15 @@
       ]
     },
     {
+      "id": "figuras-y-coleccionables/espada-minecraft",
+      "nombre": "Espada Minecraft",
+      "categoria": "Figuras y Coleccionables",
+      "fotos": [
+        "/fotos/figuras-y-coleccionables/espada-minecraft/1.jpg",
+        "/fotos/figuras-y-coleccionables/espada-minecraft/2.jpg"
+      ]
+    },
+    {
       "id": "figuras-y-coleccionables/figuras-star-wars",
       "nombre": "Figuras Star Wars",
       "categoria": "Figuras y Coleccionables",
@@ -144,6 +153,22 @@
         "/fotos/figuras-y-coleccionables/figuras-star-wars/1.jpg",
         "/fotos/figuras-y-coleccionables/figuras-star-wars/2.jpg",
         "/fotos/figuras-y-coleccionables/figuras-star-wars/3.jpg"
+      ]
+    },
+    {
+      "id": "hogar-jarras-y-vasos/calendaio-f1-2027",
+      "nombre": "Calendaio F1 2027",
+      "categoria": "Hogar, Jarras y Vasos",
+      "fotos": [
+        "/fotos/hogar-jarras-y-vasos/calendaio-f1-2027/1.jpg"
+      ]
+    },
+    {
+      "id": "hogar-jarras-y-vasos/porta-sahumerio-voldemort",
+      "nombre": "Porta Sahumerio Voldemort",
+      "categoria": "Hogar, Jarras y Vasos",
+      "fotos": [
+        "/fotos/hogar-jarras-y-vasos/porta-sahumerio-voldemort/1.jpg"
       ]
     },
     {
@@ -183,6 +208,14 @@
         "/fotos/hogar-jarras-y-vasos/jarras-clubes-de-cba/2.jpg",
         "/fotos/hogar-jarras-y-vasos/jarras-clubes-de-cba/3.jpg",
         "/fotos/hogar-jarras-y-vasos/jarras-clubes-de-cba/4.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/abalone",
+      "nombre": "Abalone",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/abalone/1.jpg"
       ]
     },
     {
@@ -258,6 +291,14 @@
       ]
     },
     {
+      "id": "juegos-de-mesa-y-sensoriales/payana-juego-del-calamar",
+      "nombre": "Payana Juego del Calamar",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/payana-juego-del-calamar/1.jpg"
+      ]
+    },
+    {
       "id": "juegos-de-mesa-y-sensoriales/piedras-tactiles",
       "nombre": "Piedras Tactiles",
       "categoria": "Juegos de Mesa y Sensoriales",
@@ -301,8 +342,16 @@
       "nombre": "Tetratower",
       "categoria": "Juegos de Mesa y Sensoriales",
       "fotos": [
-        "/fotos/juegos-de-mesa-y-sensoriales/tetratower/1.jpg",
-        "/fotos/juegos-de-mesa-y-sensoriales/tetratower/2.jpg"
+        "/fotos/juegos-de-mesa-y-sensoriales/tetratower/1.jpg"
+      ]
+    },
+    {
+      "id": "juegos-de-mesa-y-sensoriales/tetratower-caja",
+      "nombre": "Tetratower + Caja",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/tetratower-caja/1.jpg",
+        "/fotos/juegos-de-mesa-y-sensoriales/tetratower-caja/2.jpg"
       ]
     }
   ]

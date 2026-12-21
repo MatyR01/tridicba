@@ -23,14 +23,15 @@ import sys
 import unicodedata
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageFilter, ImageOps
 
 RAIZ = Path(__file__).resolve().parent
 ORIGEN = RAIZ / "Fotos"
 DESTINO = RAIZ / "public" / "fotos"
 MANIFEST = RAIZ / "src" / "data" / "fotos-manifest.json"
 
-ANCHO_MAX = 1200
+ANCHO_OBJ = 1200
+ALTO_OBJ = 900  # 4:3 exacto para que todas las tarjetas y galerías queden parejas sin recortar productos
 CALIDAD = 90
 EXTENSIONES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tif", ".tiff"}
 
@@ -66,19 +67,57 @@ def ordenar_fotos(archivos: list[Path], nombre_producto: str) -> list[Path]:
     return sorted(archivos, key=clave)
 
 
+def bordes_blancos(im: Image.Image) -> bool:
+    """Detecta si las esquinas de la imagen son casi blancas (foto con fondo blanco de estudio)."""
+    w, h = im.size
+    muestras = [
+        im.getpixel((2, 2)),
+        im.getpixel((max(0, w - 3), 2)),
+        im.getpixel((2, max(0, h - 3))),
+        im.getpixel((max(0, w - 3), max(0, h - 3))),
+    ]
+    return sum(1 for r, g, b in muestras if r > 235 and g > 235 and b > 235) >= 3
+
+
+def encuadrar_4_3(im: Image.Image, era_transparente: bool) -> Image.Image:
+    """Encuadra cualquier foto en 1200x900 (4:3) sin recortar productos verticales/cuadrados."""
+    ratio = im.width / im.height
+    # Si ya está cerca de 4:3 (1.20 a 1.50), ajuste directo a pantalla completa
+    if 1.20 <= ratio <= 1.50:
+        return ImageOps.fit(im, (ANCHO_OBJ, ALTO_OBJ), method=Image.LANCZOS, centering=(0.5, 0.5))
+
+    # Foto vertical, cuadrada o muy panorámica: mantener el producto 100% entero centrado
+    if era_transparente or bordes_blancos(im):
+        fondo = Image.new("RGB", (ANCHO_OBJ, ALTO_OBJ), (255, 255, 255))
+        margen = 0.92  # respiro prolijo sobre fondo blanco
+    else:
+        # Fondo difuminado con los propios colores de la foto (efecto estudio, sin franjas negras)
+        fondo = ImageOps.fit(im, (ANCHO_OBJ, ALTO_OBJ), method=Image.LANCZOS, centering=(0.5, 0.5))
+        fondo = fondo.filter(ImageFilter.GaussianBlur(radius=36))
+        margen = 1.0
+
+    max_w = int(ANCHO_OBJ * margen)
+    max_h = int(ALTO_OBJ * margen)
+    escala = min(max_w / im.width, max_h / im.height)
+    nw = max(1, round(im.width * escala))
+    nh = max(1, round(im.height * escala))
+    pieza = im.resize((nw, nh), Image.LANCZOS)
+    fondo.paste(pieza, ((ANCHO_OBJ - nw) // 2, (ALTO_OBJ - nh) // 2))
+    return fondo
+
+
 def optimizar(origen: Path, destino: Path) -> None:
     with Image.open(origen) as im:
         im = ImageOps.exif_transpose(im)  # respeta la rotacion del celular antes de borrar el EXIF
-        if im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info):
+        era_transparente = im.mode in ("RGBA", "LA") or (im.mode == "P" and "transparency" in im.info)
+        if era_transparente:
             im = im.convert("RGBA")
             fondo = Image.new("RGB", im.size, (255, 255, 255))
             fondo.paste(im, mask=im.split()[-1])
             im = fondo
         else:
             im = im.convert("RGB")
-        if im.width > ANCHO_MAX:
-            alto = round(im.height * ANCHO_MAX / im.width)
-            im = im.resize((ANCHO_MAX, alto), Image.LANCZOS)
+        im = encuadrar_4_3(im, era_transparente)
         destino.parent.mkdir(parents=True, exist_ok=True)
         im.save(destino, "JPEG", quality=CALIDAD, optimize=True, progressive=True)  # sin exif= -> no se copian metadatos
 
