@@ -164,6 +164,14 @@
       ]
     },
     {
+      "id": "hogar-jarras-y-vasos/calendario-f1-2027",
+      "nombre": "Calendario F1 2027",
+      "categoria": "Hogar, Jarras y Vasos",
+      "fotos": [
+        "/fotos/hogar-jarras-y-vasos/calendario-f1-2027/1.jpg"
+      ]
+    },
+    {
       "id": "hogar-jarras-y-vasos/porta-sahumerio-voldemort",
       "nombre": "Porta Sahumerio Voldemort",
       "categoria": "Hogar, Jarras y Vasos",
@@ -342,16 +350,8 @@
       "nombre": "Tetratower",
       "categoria": "Juegos de Mesa y Sensoriales",
       "fotos": [
-        "/fotos/juegos-de-mesa-y-sensoriales/tetratower/1.jpg"
-      ]
-    },
-    {
-      "id": "juegos-de-mesa-y-sensoriales/tetratower-caja",
-      "nombre": "Tetratower + Caja",
-      "categoria": "Juegos de Mesa y Sensoriales",
-      "fotos": [
-        "/fotos/juegos-de-mesa-y-sensoriales/tetratower-caja/1.jpg",
-        "/fotos/juegos-de-mesa-y-sensoriales/tetratower-caja/2.jpg"
+        "/fotos/juegos-de-mesa-y-sensoriales/tetratower/1.jpg",
+        "/fotos/juegos-de-mesa-y-sensoriales/tetratower/2.jpg"
       ]
     }
   ]

@@ -1,5 +1,5 @@
 ﻿const WHATSAPP = '5493516792298';
-const VERSION = '14'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const VERSION = '15'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmKznroV7Qwc-5o8PSI3NuwoEqobCMULWFNAIIbA9H2kK5cVBe-rRACgN9gxvpTs2Yood3WPG3tYq5/pub?gid=1643898164&single=true&output=csv';
 const IMG_DEFAULT = 'Fotos/placeholder.svg';
 const DESC_DEFAULT = 'Consultanos por medidas, colores y personalización.';
@@ -52,8 +52,10 @@ const selectHtml = (p) => !p.opciones ? '' : `<div class="no-print space-y-1.5">
 const waLink = (p) => {
   const pr = precioDe(p);
   const prTxt = pr !== null && pr !== undefined && Number.isFinite(Number(pr)) ? ` - ${precioFmt(pr)}` : '';
+  const med = medidaDe(p);
+  const medTxt = med ? (p.prefijoMedida === '' ? ` (${med})` : ` (medidas: ${med})`) : '';
   return `https://wa.me/${WHATSAPP}?text=` +
-    encodeURIComponent(`Hola! Quisiera consultar por "${p.nombre}"${medidaDe(p) ? ' (medidas: ' + medidaDe(p) + ')' : ''}${prTxt}. ¿Está disponible?`);
+    encodeURIComponent(`Hola! Quisiera consultar por "${p.nombre}"${medTxt}${prTxt}. ¿Está disponible?`);
 };
 const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const norm = (s) => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
@@ -165,7 +167,7 @@ let modalId = null;
 let modalQty = 1;
 function refrescarModal(p) {
   $('m-precio').textContent = precioFmt(precioDe(p));
-  $('m-medidas').textContent = 'Medidas: ' + medidaDe(p);
+  $('m-medidas').textContent = (p.prefijoMedida === '' ? '' : 'Medidas: ') + medidaDe(p);
   $('m-medidas').classList.toggle('hidden', !medidaDe(p));
   $('m-wa').href = waLink(p);
 }
@@ -518,7 +520,34 @@ function agruparPorMedida(lista) {
       destacado: items.some((x) => x.p.destacado),
     });
   }
-  return res;
+  // 2) Agrupar variantes con adicional "+ ..." (ej. "Tetratower" + "Tetratower + Caja")
+  const porNombre = new Map();
+  res.forEach((p, idx) => porNombre.set(norm(p.nombre).trim(), idx));
+  const absorbidos = new Set();
+  res.forEach((p, idx) => {
+    if (p.opciones) return;
+    const m = p.nombre.match(/^(.+?)\s*\+\s*(.+)$/);
+    if (!m) return;
+    const baseIdx = porNombre.get(norm(m[1]).trim());
+    if (baseIdx === undefined || baseIdx === idx || res[baseIdx].opciones) return;
+    const baseProd = res[baseIdx];
+    const extra = m[2].trim();
+    const fotos = [...new Set([...(baseProd.fotos || []), ...(p.fotos || [])].filter((f) => f !== IMG_DEFAULT))];
+    res[baseIdx] = {
+      ...baseProd,
+      fotos: fotos.length ? fotos : [IMG_DEFAULT],
+      medidas: `Sin ${extra.toLowerCase()} / + ${extra}`,
+      etiquetaOpciones: 'Elegí opción',
+      prefijoMedida: '',
+      opciones: [
+        { etiqueta: `Sin ${extra.toLowerCase()}`, precio: baseProd.precio },
+        { etiqueta: `+ ${extra}`, precio: p.precio },
+      ],
+      destacado: baseProd.destacado || p.destacado,
+    };
+    absorbidos.add(idx);
+  });
+  return res.filter((_, idx) => !absorbidos.has(idx));
 }
 
 function completarDesdeManifest(lista, usadosManifest) {
