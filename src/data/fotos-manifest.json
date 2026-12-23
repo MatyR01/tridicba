@@ -89,6 +89,15 @@
       ]
     },
     {
+      "id": "figuras-y-coleccionables/chimuelo",
+      "nombre": "Chimuelo",
+      "categoria": "Figuras y Coleccionables",
+      "fotos": [
+        "/fotos/figuras-y-coleccionables/chimuelo/1.jpg",
+        "/fotos/figuras-y-coleccionables/chimuelo/2.jpg"
+      ]
+    },
+    {
       "id": "figuras-y-coleccionables/dinosaurios",
       "nombre": "Dinosaurios",
       "categoria": "Figuras y Coleccionables",
@@ -156,11 +165,11 @@
       ]
     },
     {
-      "id": "hogar-jarras-y-vasos/calendaio-f1-2027",
-      "nombre": "Calendaio F1 2027",
+      "id": "hogar-jarras-y-vasos/porta-sahumerio-voldemort",
+      "nombre": "Porta Sahumerio Voldemort",
       "categoria": "Hogar, Jarras y Vasos",
       "fotos": [
-        "/fotos/hogar-jarras-y-vasos/calendaio-f1-2027/1.jpg"
+        "/fotos/hogar-jarras-y-vasos/porta-sahumerio-voldemort/1.jpg"
       ]
     },
     {
@@ -168,15 +177,8 @@
       "nombre": "Calendario F1 2027",
       "categoria": "Hogar, Jarras y Vasos",
       "fotos": [
-        "/fotos/hogar-jarras-y-vasos/calendario-f1-2027/1.jpg"
-      ]
-    },
-    {
-      "id": "hogar-jarras-y-vasos/porta-sahumerio-voldemort",
-      "nombre": "Porta Sahumerio Voldemort",
-      "categoria": "Hogar, Jarras y Vasos",
-      "fotos": [
-        "/fotos/hogar-jarras-y-vasos/porta-sahumerio-voldemort/1.jpg"
+        "/fotos/hogar-jarras-y-vasos/calendario-f1-2027/1.jpg",
+        "/fotos/hogar-jarras-y-vasos/calendario-f1-2027/2.jpg"
       ]
     },
     {
@@ -352,6 +354,14 @@
       "fotos": [
         "/fotos/juegos-de-mesa-y-sensoriales/tetratower/1.jpg",
         "/fotos/juegos-de-mesa-y-sensoriales/tetratower/2.jpg"
+      ]
+    },
+    {
+      "id": "llaveros-y-souvenirs/llavero-chimuelo",
+      "nombre": "Llavero Chimuelo",
+      "categoria": "Llaveros y Souvenirs",
+      "fotos": [
+        "/fotos/llaveros-y-souvenirs/llavero-chimuelo/1.jpg"
       ]
     }
   ]

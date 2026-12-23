@@ -1,5 +1,5 @@
 ﻿const WHATSAPP = '5493516792298';
-const VERSION = '15'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const VERSION = '16'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmKznroV7Qwc-5o8PSI3NuwoEqobCMULWFNAIIbA9H2kK5cVBe-rRACgN9gxvpTs2Yood3WPG3tYq5/pub?gid=1643898164&single=true&output=csv';
 const IMG_DEFAULT = 'Fotos/placeholder.svg';
 const DESC_DEFAULT = 'Consultanos por medidas, colores y personalización.';
