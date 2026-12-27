@@ -1,6 +1,7 @@
 ﻿const WHATSAPP = '5493516792298';
-const VERSION = '17'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const VERSION = '18'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmKznroV7Qwc-5o8PSI3NuwoEqobCMULWFNAIIbA9H2kK5cVBe-rRACgN9gxvpTs2Yood3WPG3tYq5/pub?gid=1643898164&single=true&output=csv';
+const VENTAS_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxcIL1eg8_4czHr46AqTrJu8tJ0LgZIQ1W3C7UvBt-lYgtPLwHL_ruWs6pGovY61tDbMg/exec';
 const IMG_DEFAULT = 'Fotos/placeholder.svg';
 const DESC_DEFAULT = 'Consultanos por medidas, colores y personalización.';
 
@@ -319,6 +320,33 @@ function cerrarCarrito() {
   if (modalId === null) document.body.classList.remove('overflow-hidden');
 }
 
+// ===== Registro automático de pedidos web en Google Sheets =====
+function registrarVenta(datos) {
+  if (!VENTAS_WEBHOOK) return;
+  try {
+    fetch(VENTAS_WEBHOOK, {
+      method: 'POST',
+      mode: 'no-cors',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify({ canal: 'Web', pago: 'Transferencia', ...datos }),
+      keepalive: true,
+    }).catch(() => {});
+  } catch (e) {}
+}
+
+function registrarProductoDirecto(p, cant = 1, origen = 'Catálogo web') {
+  if (!p) return;
+  const op = opcion(p) ? ` (${opcion(p).etiqueta})` : '';
+  const pr = precioDe(p);
+  const total = pr !== null && pr !== undefined && Number.isFinite(Number(pr)) ? Number(pr) * cant : '';
+  registrarVenta({
+    productos: `${cant}x ${p.nombre}${op}`,
+    cantidad: cant,
+    total,
+    notas: origen,
+  });
+}
+
 // ===== Navegación (menú móvil + sección activa) =====
 function initNavegacion() {
   const menu = $('menu-movil'), btn = $('btn-menu');
@@ -355,6 +383,17 @@ function initFormPersonalizado() {
     lineas.push(`• Cantidad: ${$('p-cant').value || 1}`);
     if ($('p-color').value.trim()) lineas.push(`• Color(es): ${$('p-color').value.trim()}`);
     if ($('p-archivo').checked) lineas.push('• Ya tengo el archivo STL/3MF (te lo envío por acá)');
+    const notas = [
+      $('p-medida').value.trim() ? `Medida: ${$('p-medida').value.trim()}` : '',
+      $('p-color').value.trim() ? `Color: ${$('p-color').value.trim()}` : '',
+      $('p-archivo').checked ? 'Tiene STL/3MF' : '',
+    ].filter(Boolean).join(' · ');
+    registrarVenta({
+      productos: `Personalizado: ${idea}`,
+      cantidad: Number($('p-cant').value) || 1,
+      total: '',
+      notas: notas || 'Formulario personalizado',
+    });
     window.open(`https://wa.me/${WHATSAPP}?text=` + encodeURIComponent(lineas.join('\n')), '_blank', 'noopener');
   });
 }
@@ -388,6 +427,26 @@ async function init() {
     if (inc) return cambiarCantCarrito(inc.dataset.cInc, 1);
     const del = e.target.closest('[data-c-del]');
     if (del) return cambiarCantCarrito(del.dataset.cDel, -9999);
+    const waCard = e.target.closest('[data-card] [data-wa]');
+    if (waCard) {
+      const id = Number(waCard.closest('[data-card]').dataset.card);
+      registrarProductoDirecto(productos.find((x) => x.id === id), 1, 'Consulta directa desde tarjeta');
+    }
+  });
+  $('m-wa').addEventListener('click', () => {
+    if (modalId !== null) registrarProductoDirecto(productos.find((x) => x.id === modalId), modalQty, 'Pedido directo desde detalle');
+  });
+  $('carrito-wa').addEventListener('click', () => {
+    if (!carrito.length) return;
+    const totalCant = carrito.reduce((acc, it) => acc + it.cant, 0);
+    const totalPesos = carrito.reduce((acc, it) => acc + (Number.isFinite(Number(it.precio)) && it.precio !== null ? Number(it.precio) * it.cant : 0), 0);
+    const detalle = carrito.map((it) => `${it.cant}x ${it.nombre}${it.opcion ? ` (${it.opcion})` : ''}`).join(', ');
+    registrarVenta({
+      productos: detalle,
+      cantidad: totalCant,
+      total: totalPesos > 0 ? totalPesos : '',
+      notas: 'Pedido desde Mi pedido (Web)',
+    });
   });
   $('m-qty-dec').addEventListener('click', () => { modalQty = Math.max(1, modalQty - 1); $('m-qty').textContent = String(modalQty); });
   $('m-qty-inc').addEventListener('click', () => { modalQty = Math.min(99, modalQty + 1); $('m-qty').textContent = String(modalQty); });
