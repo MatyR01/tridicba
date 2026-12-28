@@ -272,6 +272,15 @@
       ]
     },
     {
+      "id": "juegos-de-mesa-y-sensoriales/senku",
+      "nombre": "Senku",
+      "categoria": "Juegos de Mesa y Sensoriales",
+      "fotos": [
+        "/fotos/juegos-de-mesa-y-sensoriales/senku/1.jpg",
+        "/fotos/juegos-de-mesa-y-sensoriales/senku/2.jpg"
+      ]
+    },
+    {
       "id": "juegos-de-mesa-y-sensoriales/tetratower",
       "nombre": "Tetratower",
       "categoria": "Juegos de Mesa y Sensoriales",

@@ -1,5 +1,5 @@
 ﻿const WHATSAPP = '5493516792298';
-const VERSION = '20'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const VERSION = '21'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmKznroV7Qwc-5o8PSI3NuwoEqobCMULWFNAIIbA9H2kK5cVBe-rRACgN9gxvpTs2Yood3WPG3tYq5/pub?gid=1643898164&single=true&output=csv';
 const VENTAS_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxcIL1eg8_4czHr46AqTrJu8tJ0LgZIQ1W3C7UvBt-lYgtPLwHL_ruWs6pGovY61tDbMg/exec';
 const IMG_DEFAULT = 'Fotos/placeholder.svg';
@@ -19,8 +19,8 @@ const CATEGORIAS_AUTO = [
   ['Hogar, Jarras y Vasos', ['jarra', 'chopp', 'vaso', 'taza', 'maceta', 'cuadro', 'lampara', 'calendario', 'portarretrato', 'sahumerio']],
   ['Fechas Especiales', ['navide', 'mundial', 'copa del mundo', 'halloween', 'pascua', 'dia del', 'reyes']],
   ['Educacion', ['fraccion', 'tabla pitagorica', 'acentua', 'angulo', 'educativ', 'didactic', 'escuela']],
-  ['Juegos de Mesa y Sensoriales', ['juego', 'abalone', 'ajedrez', 'tetratower', 'en linea', 'damas', 'tateti', 'ta te ti', 'domino', 'rush hour', 'laberinto', 'puzzle', 'rompecabeza', 'yoyo', 'fidget', 'sensorial', 'clicker', 'memoria']],
-  ['Juguetes, Figuras y Coleccionables', ['dummy', 'chimuelo', 'senku', 'figura', 'dinosaurio', 'katana', 'espada', 'minecraft', 'muneco', 'estatua', 'busto', 'pokemon', 'juguete']],
+  ['Juegos de Mesa y Sensoriales', ['juego', 'abalone', 'ajedrez', 'tetratower', 'en linea', 'damas', 'tateti', 'ta te ti', 'domino', 'rush hour', 'laberinto', 'puzzle', 'rompecabeza', 'yoyo', 'fidget', 'sensorial', 'clicker', 'memoria', 'senku']],
+  ['Juguetes, Figuras y Coleccionables', ['dummy', 'chimuelo', 'figura', 'dinosaurio', 'katana', 'espada', 'minecraft', 'muneco', 'estatua', 'busto', 'pokemon', 'juguete']],
 ];
 function categoriaAuto(nombre) {
   const n = norm(nombre);
