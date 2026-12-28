@@ -361,5 +361,38 @@
     "descripcion": "Porta sahumerio temático inspirado en Voldemort (Harry Potter) impreso en 3D con base colectora de cenizas. Ideal para regalar a fans de la saga.",
     "imagen": "",
     "destacado": false
+  },
+  {
+    "id": 34,
+    "nombre": "Calendario F1 2027",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": 15000,
+    "descripcion": "Calendario de escritorio Fórmula 1 temporada 2027 impreso en 3D con diseño de circuitos. Ideal para fanáticos del automovilismo.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 35,
+    "nombre": "Catamaran para pileta",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": 5000,
+    "descripcion": "Barco catamarán de juguete propulsado por aire para jugar en la pileta o la bañera: inflás un globo, lo colocás en la boquilla y sale navegando. No incluye globo.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 36,
+    "nombre": "Helicóptero espiral",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": 6000,
+    "descripcion": "Juguete lanzador con hélice voladora y tira dentada: tirás de la manija y la hélice despega girando a gran altura. Liviano, resistente y súper divertido al aire libre.",
+    "imagen": "",
+    "destacado": false
   }
 ]

@@ -1,5 +1,5 @@
 ﻿const WHATSAPP = '5493516792298';
-const VERSION = '18'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const VERSION = '20'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmKznroV7Qwc-5o8PSI3NuwoEqobCMULWFNAIIbA9H2kK5cVBe-rRACgN9gxvpTs2Yood3WPG3tYq5/pub?gid=1643898164&single=true&output=csv';
 const VENTAS_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxcIL1eg8_4czHr46AqTrJu8tJ0LgZIQ1W3C7UvBt-lYgtPLwHL_ruWs6pGovY61tDbMg/exec';
 const IMG_DEFAULT = 'Fotos/placeholder.svg';
@@ -12,7 +12,7 @@ const urlFoto = (u) => (String(u).startsWith('/fotos/') ? FOTOS_BASE + u : u);
 let manifest = []; // [{ id, nombre, categoria, grupo?, fotos: ['/fotos/...'] }]
 
 // Orden de los botones de categoría = carpetas de /Fotos ("Otros" siempre última)
-const ORDEN_CATEGORIAS = ['Educacion', 'Fechas Especiales', 'Figuras y Coleccionables', 'Hogar, Jarras y Vasos', 'Juegos de Mesa y Sensoriales', 'Llaveros y Souvenirs'];
+const ORDEN_CATEGORIAS = ['Educacion', 'Fechas Especiales', 'Juguetes, Figuras y Coleccionables', 'Hogar, Jarras y Vasos', 'Juegos de Mesa y Sensoriales', 'Llaveros y Souvenirs'];
 // Categoría automática según palabras del nombre (solo si no hay foto en el manifiesto ni columna "categoria" en la planilla). Se evalúa en orden.
 const CATEGORIAS_AUTO = [
   ['Llaveros y Souvenirs', ['llavero', 'souvenir']],
@@ -20,7 +20,7 @@ const CATEGORIAS_AUTO = [
   ['Fechas Especiales', ['navide', 'mundial', 'copa del mundo', 'halloween', 'pascua', 'dia del', 'reyes']],
   ['Educacion', ['fraccion', 'tabla pitagorica', 'acentua', 'angulo', 'educativ', 'didactic', 'escuela']],
   ['Juegos de Mesa y Sensoriales', ['juego', 'abalone', 'ajedrez', 'tetratower', 'en linea', 'damas', 'tateti', 'ta te ti', 'domino', 'rush hour', 'laberinto', 'puzzle', 'rompecabeza', 'yoyo', 'fidget', 'sensorial', 'clicker', 'memoria']],
-  ['Figuras y Coleccionables', ['dummy', 'chimuelo', 'senku', 'figura', 'dinosaurio', 'katana', 'espada', 'minecraft', 'muneco', 'estatua', 'busto', 'pokemon']],
+  ['Juguetes, Figuras y Coleccionables', ['dummy', 'chimuelo', 'senku', 'figura', 'dinosaurio', 'katana', 'espada', 'minecraft', 'muneco', 'estatua', 'busto', 'pokemon', 'juguete']],
 ];
 function categoriaAuto(nombre) {
   const n = norm(nombre);
@@ -508,7 +508,7 @@ async function cargarManifest() {
 }
 
 const PALABRAS_VACIAS = new Set(['de', 'del', 'la', 'el', 'los', 'las', 'y', 'para', 'con', 'en', 'un', 'una', 'por']);
-const ALIAS_PALABRA = { arbolito: 'arbol', arbolitos: 'arbol', calendaio: 'calendario' };
+const ALIAS_PALABRA = { arbolito: 'arbol', arbolitos: 'arbol', calendaio: 'calendario', helicopero: 'helicoptero' };
 const palabras = (s) => new Set(norm(s).replace(/[^a-z0-9\s]/g, ' ').split(/\s+/)
   .filter((t) => t && !PALABRAS_VACIAS.has(t) && !/^\d+(cm|mm|ml|gr?|kg)$/.test(t))
   .map((t) => ALIAS_PALABRA[t] || (t.length > 3 && t.endsWith('s') ? t.slice(0, -1) : t))); // jarras = jarra
@@ -700,7 +700,9 @@ async function cargarDesdeSheet() {
       if ('visible' in d && norm(d.visible) === 'no') return;
       const precio = parsePrecioAR(d.precio);
       const n = norm(d.nombre).trim();
-      const base = ref.find((x) => norm(x.nombre).trim() === n) || {};
+      const base = ref.find((x) => norm(x.nombre).trim() === n)
+        || ref.find((x) => { const a = palabras(x.nombre), b = palabras(d.nombre); return a.size && a.size === b.size && [...a].every((w) => b.has(w)); })
+        || {};
       const fo = fotosDe(d.nombre, d.imagen || base.imagen);
       if (fo.manifestId) usados.add(fo.manifestId);
       out.push({

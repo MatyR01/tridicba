@@ -89,82 +89,6 @@
       ]
     },
     {
-      "id": "figuras-y-coleccionables/chimuelo",
-      "nombre": "Chimuelo",
-      "categoria": "Figuras y Coleccionables",
-      "fotos": [
-        "/fotos/figuras-y-coleccionables/chimuelo/1.jpg",
-        "/fotos/figuras-y-coleccionables/chimuelo/2.jpg"
-      ]
-    },
-    {
-      "id": "figuras-y-coleccionables/dinosaurios",
-      "nombre": "Dinosaurios",
-      "categoria": "Figuras y Coleccionables",
-      "fotos": [
-        "/fotos/figuras-y-coleccionables/dinosaurios/1.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/2.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/3.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/4.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/5.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/6.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/7.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/8.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/9.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/10.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/11.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/12.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/13.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/14.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/15.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/16.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/17.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/18.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/19.jpg",
-        "/fotos/figuras-y-coleccionables/dinosaurios/20.jpg"
-      ]
-    },
-    {
-      "id": "figuras-y-coleccionables/dummy-clasico",
-      "nombre": "Dummy Clasico",
-      "categoria": "Figuras y Coleccionables",
-      "grupo": "Dummy",
-      "fotos": [
-        "/fotos/figuras-y-coleccionables/dummy-clasico/1.jpg"
-      ]
-    },
-    {
-      "id": "figuras-y-coleccionables/dummy-stormtrooper",
-      "nombre": "Dummy Stormtrooper",
-      "categoria": "Figuras y Coleccionables",
-      "grupo": "Dummy",
-      "fotos": [
-        "/fotos/figuras-y-coleccionables/dummy-stormtrooper/1.jpg",
-        "/fotos/figuras-y-coleccionables/dummy-stormtrooper/2.jpg",
-        "/fotos/figuras-y-coleccionables/dummy-stormtrooper/3.jpg",
-        "/fotos/figuras-y-coleccionables/dummy-stormtrooper/4.jpg"
-      ]
-    },
-    {
-      "id": "figuras-y-coleccionables/espada-minecraft",
-      "nombre": "Espada Minecraft",
-      "categoria": "Figuras y Coleccionables",
-      "fotos": [
-        "/fotos/figuras-y-coleccionables/espada-minecraft/1.jpg",
-        "/fotos/figuras-y-coleccionables/espada-minecraft/2.jpg"
-      ]
-    },
-    {
-      "id": "figuras-y-coleccionables/figuras-star-wars",
-      "nombre": "Figuras Star Wars",
-      "categoria": "Figuras y Coleccionables",
-      "fotos": [
-        "/fotos/figuras-y-coleccionables/figuras-star-wars/1.jpg",
-        "/fotos/figuras-y-coleccionables/figuras-star-wars/2.jpg",
-        "/fotos/figuras-y-coleccionables/figuras-star-wars/3.jpg"
-      ]
-    },
-    {
       "id": "hogar-jarras-y-vasos/porta-sahumerio-voldemort",
       "nombre": "Porta Sahumerio Voldemort",
       "categoria": "Hogar, Jarras y Vasos",
@@ -354,6 +278,100 @@
       "fotos": [
         "/fotos/juegos-de-mesa-y-sensoriales/tetratower/1.jpg",
         "/fotos/juegos-de-mesa-y-sensoriales/tetratower/2.jpg"
+      ]
+    },
+    {
+      "id": "juguetes-figuras-y-coleccionables/helicoptero-espiral",
+      "nombre": "Helicoptero Espiral",
+      "categoria": "Juguetes, Figuras y Coleccionables",
+      "fotos": [
+        "/fotos/juguetes-figuras-y-coleccionables/helicoptero-espiral/1.jpg"
+      ]
+    },
+    {
+      "id": "juguetes-figuras-y-coleccionables/catamaran-para-pileta",
+      "nombre": "Catamaran para pileta",
+      "categoria": "Juguetes, Figuras y Coleccionables",
+      "fotos": [
+        "/fotos/juguetes-figuras-y-coleccionables/catamaran-para-pileta/1.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/catamaran-para-pileta/2.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/catamaran-para-pileta/3.jpg"
+      ]
+    },
+    {
+      "id": "juguetes-figuras-y-coleccionables/chimuelo",
+      "nombre": "Chimuelo",
+      "categoria": "Juguetes, Figuras y Coleccionables",
+      "fotos": [
+        "/fotos/juguetes-figuras-y-coleccionables/chimuelo/1.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/chimuelo/2.jpg"
+      ]
+    },
+    {
+      "id": "juguetes-figuras-y-coleccionables/dinosaurios",
+      "nombre": "Dinosaurios",
+      "categoria": "Juguetes, Figuras y Coleccionables",
+      "fotos": [
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/1.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/2.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/3.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/4.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/5.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/6.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/7.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/8.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/9.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/10.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/11.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/12.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/13.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/14.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/15.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/16.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/17.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/18.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/19.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dinosaurios/20.jpg"
+      ]
+    },
+    {
+      "id": "juguetes-figuras-y-coleccionables/dummy-clasico",
+      "nombre": "Dummy Clasico",
+      "categoria": "Juguetes, Figuras y Coleccionables",
+      "grupo": "Dummy",
+      "fotos": [
+        "/fotos/juguetes-figuras-y-coleccionables/dummy-clasico/1.jpg"
+      ]
+    },
+    {
+      "id": "juguetes-figuras-y-coleccionables/dummy-stormtrooper",
+      "nombre": "Dummy Stormtrooper",
+      "categoria": "Juguetes, Figuras y Coleccionables",
+      "grupo": "Dummy",
+      "fotos": [
+        "/fotos/juguetes-figuras-y-coleccionables/dummy-stormtrooper/1.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dummy-stormtrooper/2.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dummy-stormtrooper/3.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/dummy-stormtrooper/4.jpg"
+      ]
+    },
+    {
+      "id": "juguetes-figuras-y-coleccionables/espada-minecraft",
+      "nombre": "Espada Minecraft",
+      "categoria": "Juguetes, Figuras y Coleccionables",
+      "fotos": [
+        "/fotos/juguetes-figuras-y-coleccionables/espada-minecraft/1.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/espada-minecraft/2.jpg"
+      ]
+    },
+    {
+      "id": "juguetes-figuras-y-coleccionables/figuras-star-wars",
+      "nombre": "Figuras Star Wars",
+      "categoria": "Juguetes, Figuras y Coleccionables",
+      "fotos": [
+        "/fotos/juguetes-figuras-y-coleccionables/figuras-star-wars/1.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/figuras-star-wars/2.jpg",
+        "/fotos/juguetes-figuras-y-coleccionables/figuras-star-wars/3.jpg"
       ]
     },
     {
