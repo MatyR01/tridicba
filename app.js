@@ -1,5 +1,5 @@
 ﻿const WHATSAPP = '5493516792298';
-const VERSION = '21'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const VERSION = '22'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmKznroV7Qwc-5o8PSI3NuwoEqobCMULWFNAIIbA9H2kK5cVBe-rRACgN9gxvpTs2Yood3WPG3tYq5/pub?gid=1643898164&single=true&output=csv';
 const VENTAS_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxcIL1eg8_4czHr46AqTrJu8tJ0LgZIQ1W3C7UvBt-lYgtPLwHL_ruWs6pGovY61tDbMg/exec';
 const IMG_DEFAULT = 'Fotos/placeholder.svg';
@@ -8,7 +8,7 @@ const DESC_DEFAULT = 'Consultanos por medidas, colores y personalización.';
 // Fotos: las genera optimizar_fotos.py en public/fotos y las lista en el manifiesto.
 const MANIFEST_URL = 'src/data/fotos-manifest.json';
 const FOTOS_BASE = 'public'; // el manifiesto guarda rutas "/fotos/..."; en el sitio viven en public/fotos/...
-const urlFoto = (u) => (String(u).startsWith('/fotos/') ? FOTOS_BASE + u : u);
+const urlFoto = (u) => (String(u).startsWith('/fotos/') ? FOTOS_BASE + u + '?v=' + VERSION : u);
 let manifest = []; // [{ id, nombre, categoria, grupo?, fotos: ['/fotos/...'] }]
 
 // Orden de los botones de categoría = carpetas de /Fotos ("Otros" siempre última)
@@ -16,7 +16,7 @@ const ORDEN_CATEGORIAS = ['Educacion', 'Fechas Especiales', 'Juguetes, Figuras y
 // Categoría automática según palabras del nombre (solo si no hay foto en el manifiesto ni columna "categoria" en la planilla). Se evalúa en orden.
 const CATEGORIAS_AUTO = [
   ['Llaveros y Souvenirs', ['llavero', 'souvenir']],
-  ['Hogar, Jarras y Vasos', ['jarra', 'chopp', 'vaso', 'taza', 'maceta', 'cuadro', 'lampara', 'calendario', 'portarretrato', 'sahumerio']],
+  ['Hogar, Jarras y Vasos', ['jarra', 'chopp', 'vaso', 'taza', 'maceta', 'cuadro', 'lampara', 'calendario', 'portarretrato', 'sahumerio', 'organizador', 'cable']],
   ['Fechas Especiales', ['navide', 'mundial', 'copa del mundo', 'halloween', 'pascua', 'dia del', 'reyes']],
   ['Educacion', ['fraccion', 'tabla pitagorica', 'acentua', 'angulo', 'educativ', 'didactic', 'escuela']],
   ['Juegos de Mesa y Sensoriales', ['juego', 'abalone', 'ajedrez', 'tetratower', 'en linea', 'damas', 'tateti', 'ta te ti', 'domino', 'rush hour', 'laberinto', 'puzzle', 'rompecabeza', 'yoyo', 'fidget', 'sensorial', 'clicker', 'memoria', 'senku']],
@@ -544,6 +544,7 @@ function fotosDe(nombre, imagen) {
 
 // Agrega productos del manifiesto de categorías que queremos mostrar aunque todavía no tengan fila en el Sheet (evita duplicados si ya matchearon)
 const CATEGORIAS_DESDE_FOTOS = new Set(['Educacion']);
+const IDS_DESDE_FOTOS = new Set(['hogar-jarras-y-vasos/organizador-de-cable']);
 // Agrupa productos que comparten nombre base y solo difieren en su altura/medida final (ej. "Arbolito Pino 9cm", "13cm", "17cm")
 function agruparPorMedida(lista) {
   const reMedida = /^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(cm|mm|ml|l)$/i;
@@ -612,14 +613,15 @@ function agruparPorMedida(lista) {
 function completarDesdeManifest(lista, usadosManifest) {
   let nextId = 3000;
   for (const m of manifest) {
-    if (!CATEGORIAS_DESDE_FOTOS.has(m.categoria) || usadosManifest.has(m.id)) continue;
+    if ((!CATEGORIAS_DESDE_FOTOS.has(m.categoria) && !IDS_DESDE_FOTOS.has(m.id)) || usadosManifest.has(m.id)) continue;
+    const base = (refGlobal || []).find((x) => { const a = palabras(x.nombre), b = palabras(m.nombre); return a.size && a.size === b.size && [...a].every((w) => b.has(w)); }) || {};
     lista.push({
       id: nextId++,
-      nombre: m.nombre,
+      nombre: base.nombre || m.nombre,
       categoria: m.categoria,
-      medidas: '',
-      material: '',
-      descripcion: DESC_DEFAULT,
+      medidas: base.medidas || '',
+      material: base.material || '',
+      descripcion: base.descripcion || DESC_DEFAULT,
       fotos: m.fotos,
       destacado: false,
       precio: null,
@@ -673,10 +675,12 @@ function campoDe(h) {
 }
 const esSi = (v) => ['si', 'sí', 'true', '1', 'x', 'yes'].includes(norm(String(v || '')).trim());
 
+let refGlobal = [];
 async function cargarRespaldo() {
   const r = await fetch('productos.json?v=' + VERSION, { cache: 'no-cache' });
   if (!r.ok) throw new Error('productos.json ' + r.status);
-  return r.json();
+  refGlobal = await r.json();
+  return refGlobal;
 }
 
 async function cargarDesdeSheet() {

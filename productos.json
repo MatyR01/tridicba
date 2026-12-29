@@ -394,5 +394,16 @@
     "descripcion": "Juguete lanzador con hélice voladora y tira dentada: tirás de la manija y la hélice despega girando a gran altura. Liviano, resistente y súper divertido al aire libre.",
     "imagen": "",
     "destacado": false
+  },
+  {
+    "id": 37,
+    "nombre": "Organizador de Cables",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": null,
+    "descripcion": "Organizador enrollacables con forma de galletita Oreo impreso en 3D: mantené tus cargadores y cables USB ordenados, sin nudos y listos para llevar en la mochila o el escritorio. Disponible en varios colores y tamaños.",
+    "imagen": "",
+    "destacado": false
   }
 ]

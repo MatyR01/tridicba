@@ -145,6 +145,17 @@
       ]
     },
     {
+      "id": "hogar-jarras-y-vasos/organizador-de-cable",
+      "nombre": "Organizador de Cable",
+      "categoria": "Hogar, Jarras y Vasos",
+      "fotos": [
+        "/fotos/hogar-jarras-y-vasos/organizador-de-cable/1.jpg",
+        "/fotos/hogar-jarras-y-vasos/organizador-de-cable/2.jpg",
+        "/fotos/hogar-jarras-y-vasos/organizador-de-cable/3.jpg",
+        "/fotos/hogar-jarras-y-vasos/organizador-de-cable/4.jpg"
+      ]
+    },
+    {
       "id": "juegos-de-mesa-y-sensoriales/abalone",
       "nombre": "Abalone",
       "categoria": "Juegos de Mesa y Sensoriales",
