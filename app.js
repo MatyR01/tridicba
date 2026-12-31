@@ -1,5 +1,5 @@
 ﻿const WHATSAPP = '5493516792298';
-const VERSION = '22'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const VERSION = '23'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmKznroV7Qwc-5o8PSI3NuwoEqobCMULWFNAIIbA9H2kK5cVBe-rRACgN9gxvpTs2Yood3WPG3tYq5/pub?gid=1643898164&single=true&output=csv';
 const VENTAS_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxcIL1eg8_4czHr46AqTrJu8tJ0LgZIQ1W3C7UvBt-lYgtPLwHL_ruWs6pGovY61tDbMg/exec';
 const IMG_DEFAULT = 'Fotos/placeholder.svg';
@@ -544,7 +544,7 @@ function fotosDe(nombre, imagen) {
 
 // Agrega productos del manifiesto de categorías que queremos mostrar aunque todavía no tengan fila en el Sheet (evita duplicados si ya matchearon)
 const CATEGORIAS_DESDE_FOTOS = new Set(['Educacion']);
-const IDS_DESDE_FOTOS = new Set(['hogar-jarras-y-vasos/organizador-de-cable']);
+const IDS_DESDE_FOTOS = new Set(['hogar-jarras-y-vasos/organizador-de-cable', 'llaveros-y-souvenirs/llaveros-clicker', 'llaveros-y-souvenirs/llaveros-varios']);
 // Agrupa productos que comparten nombre base y solo difieren en su altura/medida final (ej. "Arbolito Pino 9cm", "13cm", "17cm")
 function agruparPorMedida(lista) {
   const reMedida = /^(.+?)\s+(\d+(?:[.,]\d+)?)\s*(cm|mm|ml|l)$/i;

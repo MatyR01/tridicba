@@ -395,11 +395,28 @@
       ]
     },
     {
-      "id": "llaveros-y-souvenirs/llavero-chimuelo",
-      "nombre": "Llavero Chimuelo",
+      "id": "llaveros-y-souvenirs/llaveros-chimuelo",
+      "nombre": "Llaveros Chimuelo",
       "categoria": "Llaveros y Souvenirs",
       "fotos": [
-        "/fotos/llaveros-y-souvenirs/llavero-chimuelo/1.jpg"
+        "/fotos/llaveros-y-souvenirs/llaveros-chimuelo/1.jpg",
+        "/fotos/llaveros-y-souvenirs/llaveros-chimuelo/2.jpg"
+      ]
+    },
+    {
+      "id": "llaveros-y-souvenirs/llaveros-clicker",
+      "nombre": "Llaveros Clicker",
+      "categoria": "Llaveros y Souvenirs",
+      "fotos": [
+        "/fotos/llaveros-y-souvenirs/llaveros-clicker/1.jpg"
+      ]
+    },
+    {
+      "id": "llaveros-y-souvenirs/llaveros-varios",
+      "nombre": "Llaveros Varios",
+      "categoria": "Llaveros y Souvenirs",
+      "fotos": [
+        "/fotos/llaveros-y-souvenirs/llaveros-varios/1.jpg"
       ]
     }
   ]

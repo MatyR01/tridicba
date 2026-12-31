@@ -82,7 +82,7 @@
     "categoria": "",
     "medidas": "",
     "material": "",
-    "precio": 11000,
+    "precio": 30000,
     "descripcion": "Juego de destreza y equilibrio para todas las edades: apilá las piezas tipo Tetris sobre la base curva sin que se derrumbe la torre.",
     "imagen": "",
     "destacado": false
@@ -403,6 +403,28 @@
     "material": "",
     "precio": null,
     "descripcion": "Organizador enrollacables con forma de galletita Oreo impreso en 3D: mantené tus cargadores y cables USB ordenados, sin nudos y listos para llevar en la mochila o el escritorio. Disponible en varios colores y tamaños.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 38,
+    "nombre": "Llaveros Clicker",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": null,
+    "descripcion": "Llavero fidget antiestrés con mecanismo de clic táctil tipo botón mecánico (modelo bombón Ferrero y más). Ideal para llevar en las llaves o la mochila y descomprimir.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 39,
+    "nombre": "Llaveros Varios",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": null,
+    "descripcion": "Llaveros coleccionables impresos en 3D con tus personajes favoritos (Pikachu, Charmander y más modelos a pedido), livianos, coloridos y con argolla metálica incluida.",
     "imagen": "",
     "destacado": false
   }
