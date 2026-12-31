@@ -408,7 +408,20 @@
       "nombre": "Llaveros Clicker",
       "categoria": "Llaveros y Souvenirs",
       "fotos": [
-        "/fotos/llaveros-y-souvenirs/llaveros-clicker/1.jpg"
+        "/fotos/llaveros-y-souvenirs/llaveros-clicker/1.jpg",
+        "/fotos/llaveros-y-souvenirs/llaveros-clicker/2.jpg"
+      ]
+    },
+    {
+      "id": "llaveros-y-souvenirs/llaveros-clubes",
+      "nombre": "Llaveros Clubes",
+      "categoria": "Llaveros y Souvenirs",
+      "fotos": [
+        "/fotos/llaveros-y-souvenirs/llaveros-clubes/1.jpg",
+        "/fotos/llaveros-y-souvenirs/llaveros-clubes/2.jpg",
+        "/fotos/llaveros-y-souvenirs/llaveros-clubes/3.jpg",
+        "/fotos/llaveros-y-souvenirs/llaveros-clubes/4.jpg",
+        "/fotos/llaveros-y-souvenirs/llaveros-clubes/5.jpg"
       ]
     },
     {
@@ -416,7 +429,9 @@
       "nombre": "Llaveros Varios",
       "categoria": "Llaveros y Souvenirs",
       "fotos": [
-        "/fotos/llaveros-y-souvenirs/llaveros-varios/1.jpg"
+        "/fotos/llaveros-y-souvenirs/llaveros-varios/1.jpg",
+        "/fotos/llaveros-y-souvenirs/llaveros-varios/2.jpg",
+        "/fotos/llaveros-y-souvenirs/llaveros-varios/3.jpg"
       ]
     }
   ]

@@ -24,6 +24,11 @@ import unicodedata
 from pathlib import Path
 
 from PIL import Image, ImageFilter, ImageOps
+try:
+    from pillow_heif import register_heif_opener
+    register_heif_opener()
+except ImportError:
+    pass
 
 RAIZ = Path(__file__).resolve().parent
 ORIGEN = RAIZ / "Fotos"
@@ -33,7 +38,7 @@ MANIFEST = RAIZ / "src" / "data" / "fotos-manifest.json"
 ANCHO_OBJ = 1200
 ALTO_OBJ = 900  # 4:3 exacto para que todas las tarjetas y galerías queden parejas sin recortar productos
 CALIDAD = 90
-EXTENSIONES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tif", ".tiff"}
+EXTENSIONES = {".jpg", ".jpeg", ".png", ".webp", ".gif", ".bmp", ".tif", ".tiff", ".heic", ".heif"}
 
 # Carpetas que agrupan productos distintos aunque solo contengan imagenes (cada imagen = un producto).
 # Agregá aca nuevas carpetas tematicas (ej. "Dia del Padre") si solo tienen fotos sueltas.
