@@ -1,5 +1,5 @@
 ﻿const WHATSAPP = '5493516792298';
-const VERSION = '25'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const VERSION = '26'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmKznroV7Qwc-5o8PSI3NuwoEqobCMULWFNAIIbA9H2kK5cVBe-rRACgN9gxvpTs2Yood3WPG3tYq5/pub?gid=1643898164&single=true&output=csv';
 const VENTAS_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxcIL1eg8_4czHr46AqTrJu8tJ0LgZIQ1W3C7UvBt-lYgtPLwHL_ruWs6pGovY61tDbMg/exec';
 const IMG_DEFAULT = 'Fotos/placeholder.svg';
@@ -73,6 +73,16 @@ function renderFiltros() {
       act ? 'bg-indigo-600 border-indigo-600 text-white'
           : 'bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 hover:border-indigo-400'}">${esc(c)}</button>`;
   }).join('');
+  const cont = $('filtros');
+  const actBtn = [...cont.children].find((el) => el.dataset.cat === categoria);
+  if (actBtn) cont.scrollLeft = Math.max(0, actBtn.offsetLeft - cont.clientWidth / 2 + actBtn.offsetWidth / 2);
+}
+
+function irAlInicioCatalogo() {
+  const zona = $('zona-catalogo');
+  const navH = ($('navbar') && $('navbar').offsetHeight) || 64;
+  const top = zona ? Math.max(0, zona.offsetTop - navH) : 0;
+  if (window.scrollY > top) window.scrollTo({ top, behavior: 'smooth' });
 }
 
 function renderGrilla() {
@@ -406,11 +416,11 @@ async function init() {
     const dark = document.documentElement.classList.toggle('dark');
     localStorage.setItem('tridi-tema', dark ? 'dark' : 'light');
   });
-  $('buscar').addEventListener('input', (e) => { texto = e.target.value; renderGrilla(); });
+  $('buscar').addEventListener('input', (e) => { texto = e.target.value; renderGrilla(); irAlInicioCatalogo(); });
   $('filtros').addEventListener('click', (e) => {
     const b = e.target.closest('[data-cat]');
     if (!b) return;
-    categoria = b.dataset.cat; renderFiltros(); renderGrilla();
+    categoria = b.dataset.cat; renderFiltros(); renderGrilla(); irAlInicioCatalogo();
   });
   $('grilla').addEventListener('click', (e) => {
     const b = e.target.closest('[data-id]');
