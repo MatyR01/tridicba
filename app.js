@@ -1,5 +1,6 @@
 ﻿const WHATSAPP = '5493516792298';
-const VERSION = '26'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const VERSION = '27'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const OCULTAR_NAVIDAD = true; // cambiar a false en temporada navideña para volver a mostrar Navidad
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmKznroV7Qwc-5o8PSI3NuwoEqobCMULWFNAIIbA9H2kK5cVBe-rRACgN9gxvpTs2Yood3WPG3tYq5/pub?gid=1643898164&single=true&output=csv';
 const VENTAS_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxcIL1eg8_4czHr46AqTrJu8tJ0LgZIQ1W3C7UvBt-lYgtPLwHL_ruWs6pGovY61tDbMg/exec';
 const IMG_DEFAULT = 'Fotos/placeholder.svg';
@@ -11,8 +12,10 @@ const FOTOS_BASE = 'public'; // el manifiesto guarda rutas "/fotos/..."; en el s
 const urlFoto = (u) => (String(u).startsWith('/fotos/') ? FOTOS_BASE + u + '?v=' + VERSION : u);
 let manifest = []; // [{ id, nombre, categoria, grupo?, fotos: ['/fotos/...'] }]
 
-// Orden de los botones de categoría = carpetas de /Fotos ("Otros" siempre última)
-const ORDEN_CATEGORIAS = ['Educacion', 'Fechas Especiales', 'Juguetes, Figuras y Coleccionables', 'Hogar, Jarras y Vasos', 'Juegos de Mesa y Sensoriales', 'Llaveros y Souvenirs'];
+// Orden de los botones de categoría (temporada Reyes: Juguetes y Juegos primero; "Otros" siempre última)
+const ORDEN_CATEGORIAS = ['Juguetes, Figuras y Coleccionables', 'Juegos de Mesa y Sensoriales', 'Educacion', 'Llaveros y Souvenirs', 'Hogar, Jarras y Vasos', 'Fechas Especiales'];
+const esNavidad = (nombre, grupo = '') => norm(grupo) === 'navidad' || /navide|arbolito|pesebre|pecebre|papa noel|jengibre|muneco de nieve/.test(norm(nombre));
+const prioCategoria = (c) => (c === 'Juguetes, Figuras y Coleccionables' ? 0 : c === 'Juegos de Mesa y Sensoriales' ? 1 : 2);
 // Categoría automática según palabras del nombre (solo si no hay foto en el manifiesto ni columna "categoria" en la planilla). Se evalúa en orden.
 const CATEGORIAS_AUTO = [
   ['Llaveros y Souvenirs', ['llavero', 'souvenir']],
@@ -89,7 +92,7 @@ function renderGrilla() {
   const q = norm(texto.trim());
   const lista = productos
     .filter((p) => (categoria === 'Todos' || p.categoria === categoria) && norm(p.nombre).includes(q))
-    .sort((a, b) => Number(b.destacado) - Number(a.destacado));
+    .sort((a, b) => (Number(b.destacado) - Number(a.destacado)) || (prioCategoria(a.categoria) - prioCategoria(b.categoria)));
   $('contador').textContent = `${lista.length} producto${lista.length === 1 ? '' : 's'}`;
   $('vacio').classList.toggle('hidden', lista.length > 0);
   $('grilla').innerHTML = lista.map((p) => `
@@ -547,9 +550,9 @@ function buscarEnManifest(nombre, pista) {
 
 function fotosDe(nombre, imagen) {
   const m = buscarEnManifest(nombre, imagen);
-  if (m) return { fotos: m.fotos, categoria: m.categoria, manifestId: m.id };
-  if (imagen) return { fotos: [/^(https?:|Fotos\/|public\/|\/)/i.test(imagen) ? imagen : 'Fotos/' + imagen], categoria: '', manifestId: null };
-  return { fotos: [IMG_DEFAULT], categoria: '', manifestId: null };
+  if (m) return { fotos: m.fotos, categoria: m.categoria, grupo: m.grupo || '', manifestId: m.id };
+  if (imagen) return { fotos: [/^(https?:|Fotos\/|public\/|\/)/i.test(imagen) ? imagen : 'Fotos/' + imagen], categoria: '', grupo: '', manifestId: null };
+  return { fotos: [IMG_DEFAULT], categoria: '', grupo: '', manifestId: null };
 }
 
 // Agrega productos del manifiesto de categorías que queremos mostrar aunque todavía no tengan fila en el Sheet (evita duplicados si ya matchearon)
@@ -756,6 +759,7 @@ async function cargarDesdeSheet() {
         || ref.find((x) => { const a = palabras(x.nombre), b = palabras(d.nombre); return a.size && a.size === b.size && [...a].every((w) => b.has(w)); })
         || {};
       const fo = fotosDe(d.nombre, d.imagen || base.imagen);
+      if (OCULTAR_NAVIDAD && esNavidad(d.nombre, fo.grupo)) return;
       if (fo.manifestId) usados.add(fo.manifestId);
       out.push({
         id: base.id || 1000 + out.length,
@@ -777,10 +781,12 @@ async function cargarDesdeSheet() {
 async function productosDeRespaldo() {
   const lista = await cargarRespaldo();
   const usados = new Set();
-  const out = lista.map((p, i) => {
+  const out = [];
+  lista.forEach((p, i) => {
     const fo = fotosDe(p.nombre, p.imagen);
+    if (OCULTAR_NAVIDAD && esNavidad(p.nombre, fo.grupo)) return;
     if (fo.manifestId) usados.add(fo.manifestId);
-    return {
+    out.push({
       ...p,
       id: p.id ?? 2000 + i,
       categoria: p.categoria || fo.categoria || categoriaAuto(p.nombre) || 'Otros',
@@ -789,7 +795,7 @@ async function productosDeRespaldo() {
       descripcion: p.descripcion || DESC_DEFAULT,
       fotos: fo.fotos,
       destacado: !!p.destacado,
-    };
+    });
   });
   return agruparPorMedida(completarDesdeManifest(out, usados));
 }
