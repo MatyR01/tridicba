@@ -423,8 +423,19 @@
     "categoria": "",
     "medidas": "",
     "material": "",
-    "precio": null,
+    "precio": 2000,
     "descripcion": "Llaveros coleccionables impresos en 3D con tus personajes favoritos (Pikachu, Charmander y más modelos a pedido), livianos, coloridos y con argolla metálica incluida.",
+    "imagen": "",
+    "destacado": false
+  },
+  {
+    "id": 40,
+    "nombre": "Clickers",
+    "categoria": "",
+    "medidas": "",
+    "material": "",
+    "precio": 5000,
+    "descripcion": "Juguetes sensoriales antiestrés con botón de clic mecánico súper satisfactorio (modelos Macaron y Pokébolas: Pokeball, Super Ball, Ultra Ball y Master Ball). Ideales para concentrarse y descomprimir.",
     "imagen": "",
     "destacado": false
   }

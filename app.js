@@ -1,5 +1,5 @@
 ﻿const WHATSAPP = '5493516792298';
-const VERSION = '24'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
+const VERSION = '25'; // subir este número cuando cambies app.js/styles.css para evitar caché en celulares
 const SHEET_CSV = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSmKznroV7Qwc-5o8PSI3NuwoEqobCMULWFNAIIbA9H2kK5cVBe-rRACgN9gxvpTs2Yood3WPG3tYq5/pub?gid=1643898164&single=true&output=csv';
 const VENTAS_WEBHOOK = 'https://script.google.com/macros/s/AKfycbxcIL1eg8_4czHr46AqTrJu8tJ0LgZIQ1W3C7UvBt-lYgtPLwHL_ruWs6pGovY61tDbMg/exec';
 const IMG_DEFAULT = 'Fotos/placeholder.svg';
@@ -607,7 +607,45 @@ function agruparPorMedida(lista) {
     };
     absorbidos.add(idx);
   });
-  return res.filter((_, idx) => !absorbidos.has(idx));
+  const sinPlus = res.filter((_, idx) => !absorbidos.has(idx));
+
+  // 3) Agrupar variantes entre paréntesis (ej. "Organizador de Cables (pequeño)" + "Organizador de Cables (grande)")
+  const gPar = new Map();
+  const ordenPar = [];
+  for (const p of sinPlus) {
+    const m = !p.opciones && p.nombre.match(/^(.+?)\s*\(([^()]+)\)$/);
+    if (!m) { ordenPar.push({ tipo: 'unico', p }); continue; }
+    const base = m[1].trim();
+    const etq = m[2].trim();
+    const etqCap = etq.charAt(0).toUpperCase() + etq.slice(1);
+    const clave = norm(base);
+    if (!gPar.has(clave)) {
+      const g = { base, items: [] };
+      gPar.set(clave, g);
+      ordenPar.push({ tipo: 'grupo', g });
+    }
+    gPar.get(clave).items.push({ p, etiqueta: etqCap });
+  }
+  const finalRes = [];
+  for (const item of ordenPar) {
+    if (item.tipo === 'unico') { finalRes.push(item.p); continue; }
+    const { base, items } = item.g;
+    if (items.length < 2) { finalRes.push(items[0].p); continue; }
+    items.sort((a, b) => (a.p.precio ?? 1e12) - (b.p.precio ?? 1e12));
+    const primero = items[0].p;
+    const baseRef = (refGlobal || []).find((x) => { const a = palabras(x.nombre), b = palabras(base); return a.size && a.size === b.size && [...a].every((w) => b.has(w)); }) || {};
+    finalRes.push({
+      ...primero,
+      nombre: base,
+      descripcion: primero.descripcion !== DESC_DEFAULT ? primero.descripcion : (baseRef.descripcion || DESC_DEFAULT),
+      medidas: items.map((x) => x.etiqueta).join(' / '),
+      etiquetaOpciones: 'Elegí tamaño',
+      prefijoMedida: '',
+      opciones: items.map((x) => ({ etiqueta: x.etiqueta, precio: x.p.precio })),
+      destacado: items.some((x) => x.p.destacado),
+    });
+  }
+  return finalRes;
 }
 
 function completarDesdeManifest(lista, usadosManifest) {
